@@ -18,7 +18,7 @@ Georgie orquesta · Alice, curadora de datos · Aria, curadora del arte · Rache
 - **Angular 22** (componentes *standalone*, *signals*, prerender estático)
 - **Swiper 14** con Swiper Element (carruseles)
 - **i18n:** español (`/es/`) e inglés (`/en/`) con `@angular/localize`
-- **Netlify** (alojamiento y Netlify Functions como intermediario de las APIs)
+- **Cloudflare Pages** (alojamiento y Pages Functions como intermediario de las APIs)
 
 ## Desarrollo
 
