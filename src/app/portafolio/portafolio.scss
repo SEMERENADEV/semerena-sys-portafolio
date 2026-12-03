@@ -1,0 +1,16 @@
+.heroe { padding: 5rem 0 3rem; background:
+  linear-gradient(180deg, rgb(11 176 203 / .08), transparent 70%); }
+.etiqueta { color: var(--accent); margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: .5rem 0 1rem; }
+.bajada { max-width: 60ch; color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+.bloque { margin-top: 3.5rem; }
+.carrusel { --swiper-pagination-color: var(--accent); --swiper-pagination-bullet-inactive-color: var(--muted); padding-bottom: 2.5rem; }
+.tarjeta { height: 100%; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border-top: 4px solid #3CD8FA; }
+.tarjeta.terror { border-top-color: #C0141E; }
+.tarjeta h3 { font-size: 1.6rem; margin: .25rem 0 .5rem; }
+.estado { color: var(--muted); font-size: .8rem; margin: 0; }
+.acciones { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+.equipo { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.equipo li { background: var(--surface); padding: 1rem; border-radius: var(--radius); display: flex; flex-direction: column; }
+.equipo span { color: var(--muted); }
+.pasos { display: flex; gap: 2rem; padding: 0; list-style-position: inside; flex-wrap: wrap; color: var(--accent); }

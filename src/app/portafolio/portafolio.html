@@ -1,0 +1,49 @@
+<section class="heroe">
+  <div class="contenedor">
+    <p class="mono etiqueta">SEMERENA_DEV.sys · Georgie + Alice</p>
+    <h1 class="cursor" i18n="@@heroeTitulo">Ingeniería que se puede usar</h1>
+    <p class="bajada" i18n="@@heroeBajada">No son capturas: son dos apps reales y navegables. Busca un título, abre su ficha y descubre dónde verlo legalmente.</p>
+    <a href="#proyectos" class="boton" i18n="@@heroeBoton">Ver proyectos</a>
+  </div>
+</section>
+
+<section id="proyectos" class="contenedor bloque">
+  <h2 i18n="@@proyectosTitulo">Proyectos</h2>
+  <swiper-container class="carrusel" slides-per-view="1.1" space-between="16" pagination="true" keyboard="true"
+    breakpoints='{"768": {"slidesPerView": 2, "spaceBetween": 24}}'>
+    @for (p of proyectos; track p.clave) {
+      <swiper-slide>
+        <article class="tarjeta" [class.terror]="p.clave === 'terror'">
+          <p class="mono estado">{{ p.estado }}</p>
+          <h3>{{ p.nombre }}</h3>
+          <p>{{ p.descripcion }}</p>
+          <div class="acciones">
+            <a class="boton" [routerLink]="'/' + p.clave" i18n="@@abrirApp">Abrir app</a>
+            <a class="boton secundario" [routerLink]="'/casos/' + p.clave" i18n="@@verCaso">Ver caso</a>
+          </div>
+        </article>
+      </swiper-slide>
+    }
+  </swiper-container>
+</section>
+
+<section class="contenedor bloque">
+  <h2 i18n="@@equipoTitulo">El equipo</h2>
+  <ul class="equipo">
+    <li><strong>Georgie</strong> <span i18n="@@rolGeorgie">orquesta todo</span></li>
+    <li><strong>Alice</strong> <span i18n="@@rolAlice">curadora de datos</span></li>
+    <li><strong>Aria</strong> <span i18n="@@rolAria">curadora del arte</span></li>
+    <li><strong>Rachel</strong> <span i18n="@@rolRachel">arquitecta del SEO y la estrategia</span></li>
+  </ul>
+</section>
+
+<section class="contenedor bloque">
+  <h2 i18n="@@comoTitulo">Cómo trabajamos</h2>
+  <ol class="pasos mono">
+    <li i18n="@@paso1">Especificación</li>
+    <li i18n="@@paso2">Código</li>
+    <li i18n="@@paso3">Publicación</li>
+  </ol>
+  <p i18n="@@comoTexto">Desarrollo guiado por especificaciones (SDD): primero se escribe qué debe hacer cada app y después el código la sigue.</p>
+  <a href="https://github.com/SEMERENADEV/semerena-sys-portafolio" rel="noopener" i18n="@@verRepo">Ver el repositorio</a>
+</section>

@@ -1,0 +1,32 @@
+<header class="encabezado">
+  <div class="contenedor fila">
+    <a routerLink="/" class="wordmark" aria-label="SEMERENA_DEV.sys">
+      SEMERENA<span class="guion">_</span><span class="dev">DEV</span><span class="sys">.sys</span>
+    </a>
+    <nav class="nav">
+      <a routerLink="/anime" i18n="@@navAnime">Anime</a>
+      <a routerLink="/terror" i18n="@@navTerror">Terror</a>
+      <a routerLink="/creditos" i18n="@@navCreditos">Créditos</a>
+      @if (idioma === 'es') {
+        <a href="/en/" hreflang="en" class="idioma" lang="en">EN</a>
+      } @else {
+        <a href="/es/" hreflang="es" class="idioma" lang="es">ES</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p class="mono lema">Frictionless Integration. Value-Driven Engineering.</p>
+    <p>
+      <a href="https://github.com/SEMERENADEV" rel="noopener">GitHub · SEMERENADEV</a> ·
+      <a routerLink="/creditos" i18n="@@pieCreditos">Créditos y avisos legales</a>
+    </p>
+    <p class="muted">© {{ anio }} SEMERENA_DEV</p>
+  </div>
+</footer>

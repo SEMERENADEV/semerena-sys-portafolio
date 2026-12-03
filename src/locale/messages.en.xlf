@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="es" trgLang="en">
+  <file id="ngi18n" original="ng.template">
+    <unit id="navAnime">
+      <notes>
+        <note category="location">src/app/app.html:7,8</note>
+      </notes>
+      <segment>
+        <source>Anime</source>
+        <target>Anime</target>
+      </segment>
+    </unit>
+    <unit id="navTerror">
+      <notes>
+        <note category="location">src/app/app.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Terror</source>
+        <target>Horror</target>
+      </segment>
+    </unit>
+    <unit id="navCreditos">
+      <notes>
+        <note category="location">src/app/app.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Créditos</source>
+        <target>Credits</target>
+      </segment>
+    </unit>
+    <unit id="pieCreditos">
+      <notes>
+        <note category="location">src/app/app.html:28,30</note>
+      </notes>
+      <segment>
+        <source>Créditos y avisos legales</source>
+        <target>Credits and legal notices</target>
+      </segment>
+    </unit>
+    <unit id="creditosTitulo">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:2,5</note>
+      </notes>
+      <segment>
+        <source>Créditos y avisos legales</source>
+        <target>Credits and legal notices</target>
+      </segment>
+    </unit>
+    <unit id="tmdbTexto">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:6,8</note>
+      </notes>
+      <segment>
+        <source>Los datos y pósters de películas de VHS Videoclub vienen de <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.themoviedb.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">The Movie Database (TMDB)</pc>.</source>
+        <target>Movie data and posters in VHS Videoclub come from <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.themoviedb.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">The Movie Database (TMDB)</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="justwatchTexto">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:9,11</note>
+      </notes>
+      <segment>
+        <source>La información de «dónde verlo» la provee <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc> a través de TMDB.</source>
+        <target>“Where to watch” information is provided by <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc> through TMDB.</target>
+      </segment>
+    </unit>
+    <unit id="anilistTexto">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:12,14</note>
+      </notes>
+      <segment>
+        <source>Los datos de anime de Waifus Wonderland Stream vienen de la API de <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://anilist.co&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">AniList</pc>. Este sitio no es oficial ni está afiliado a AniList.</source>
+        <target>Anime data in Waifus Wonderland Stream comes from the <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://anilist.co&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">AniList</pc> API. This site is unofficial and not affiliated with AniList.</target>
+      </segment>
+    </unit>
+    <unit id="videoTitulo">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:14,15</note>
+      </notes>
+      <segment>
+        <source>Video</source>
+        <target>Video</target>
+      </segment>
+    </unit>
+    <unit id="videoTexto">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:15,17</note>
+      </notes>
+      <segment>
+        <source>Solo se reproducen películas de dominio público verificadas (Internet Archive). Para todo lo demás, se enlaza a la plataforma oficial.</source>
+        <target>We only play verified public-domain films (Internet Archive). Everything else links to the official platform.</target>
+      </segment>
+    </unit>
+    <unit id="marcasTitulo">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Marcas</source>
+        <target>Trademarks</target>
+      </segment>
+    </unit>
+    <unit id="marcasTexto">
+      <notes>
+        <note category="location">src/app/creditos/creditos.html:18,20</note>
+      </notes>
+      <segment>
+        <source>Los títulos, pósters y personajes son propiedad de sus respectivos dueños. Este portafolio es una demostración sin anuncios ni fines comerciales.</source>
+        <target>Titles, posters and characters belong to their respective owners. This portfolio is a non-commercial demo with no ads.</target>
+      </segment>
+    </unit>
+    <unit id="tituloCreditos">
+      <notes>
+        <note category="location">src/app/creditos/creditos.ts:11</note>
+      </notes>
+      <segment>
+        <source>Créditos · SEMERENA_DEV.sys</source>
+        <target>Credits · SEMERENA_DEV.sys</target>
+      </segment>
+    </unit>
+    <unit id="heroeTitulo">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Ingeniería que se puede usar</source>
+        <target>Engineering you can actually use</target>
+      </segment>
+    </unit>
+    <unit id="heroeBajada">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:5,6</note>
+      </notes>
+      <segment>
+        <source>No son capturas: son dos apps reales y navegables. Busca un título, abre su ficha y descubre dónde verlo legalmente.</source>
+        <target>These aren't screenshots: they're two real apps you can explore. Search a title, open its page and find out where to watch it legally.</target>
+      </segment>
+    </unit>
+    <unit id="heroeBoton">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:6,9</note>
+      </notes>
+      <segment>
+        <source>Ver proyectos</source>
+        <target>See projects</target>
+      </segment>
+    </unit>
+    <unit id="proyectosTitulo">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Proyectos</source>
+        <target>Projects</target>
+      </segment>
+    </unit>
+    <unit id="abrirApp">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Abrir app</source>
+        <target>Open app</target>
+      </segment>
+    </unit>
+    <unit id="verCaso">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:22,24</note>
+      </notes>
+      <segment>
+        <source>Ver caso</source>
+        <target>Case study</target>
+      </segment>
+    </unit>
+    <unit id="equipoTitulo">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:31,32</note>
+      </notes>
+      <segment>
+        <source>El equipo</source>
+        <target>The team</target>
+      </segment>
+    </unit>
+    <unit id="rolGeorgie">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:33,34</note>
+      </notes>
+      <segment>
+        <source>orquesta todo</source>
+        <target>orchestrates everything</target>
+      </segment>
+    </unit>
+    <unit id="rolAlice">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:34,35</note>
+      </notes>
+      <segment>
+        <source>curadora de datos</source>
+        <target>data curator</target>
+      </segment>
+    </unit>
+    <unit id="rolAria">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:35,36</note>
+      </notes>
+      <segment>
+        <source>curadora del arte</source>
+        <target>art curator</target>
+      </segment>
+    </unit>
+    <unit id="rolRachel">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:36,38</note>
+      </notes>
+      <segment>
+        <source>arquitecta del SEO y la estrategia</source>
+        <target>SEO and strategy architect</target>
+      </segment>
+    </unit>
+    <unit id="comoTitulo">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Cómo trabajamos</source>
+        <target>How we work</target>
+      </segment>
+    </unit>
+    <unit id="paso1">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:43,44</note>
+      </notes>
+      <segment>
+        <source>Especificación</source>
+        <target>Spec</target>
+      </segment>
+    </unit>
+    <unit id="paso2">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:44,45</note>
+      </notes>
+      <segment>
+        <source>Código</source>
+        <target>Code</target>
+      </segment>
+    </unit>
+    <unit id="paso3">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:45,47</note>
+      </notes>
+      <segment>
+        <source>Publicación</source>
+        <target>Release</target>
+      </segment>
+    </unit>
+    <unit id="comoTexto">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:47,48</note>
+      </notes>
+      <segment>
+        <source>Desarrollo guiado por especificaciones (SDD): primero se escribe qué debe hacer cada app y después el código la sigue.</source>
+        <target>Spec-driven development (SDD): first we write what each app must do, then the code follows it.</target>
+      </segment>
+    </unit>
+    <unit id="verRepo">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.html:48,50</note>
+      </notes>
+      <segment>
+        <source>Ver el repositorio</source>
+        <target>See the repository</target>
+      </segment>
+    </unit>
+    <unit id="proyAnimeDesc">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:24</note>
+      </notes>
+      <segment>
+        <source>Catálogo de anime con fichas, búsqueda y «dónde verlo» en plataformas oficiales. Datos de AniList.</source>
+        <target>Anime catalog with title pages, search and “where to watch” on official platforms. Data from AniList.</target>
+      </segment>
+    </unit>
+    <unit id="estadoM2">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:25</note>
+      </notes>
+      <segment>
+        <source>En construcción · M2</source>
+        <target>In progress · M2</target>
+      </segment>
+    </unit>
+    <unit id="proyTerrorDesc">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:30</note>
+      </notes>
+      <segment>
+        <source>Videoclub de cine de terror: dónde ver cada película en México y clásicos de dominio público que sí se reproducen. Datos de TMDB.</source>
+        <target>A horror movie video store: where to watch each film in Mexico, plus public-domain classics you can actually play. Data from TMDB.</target>
+      </segment>
+    </unit>
+    <unit id="estadoM3">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:31</note>
+      </notes>
+      <segment>
+        <source>En construcción · M3</source>
+        <target>In progress · M3</target>
+      </segment>
+    </unit>
+    <unit id="tituloPortada">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:36</note>
+      </notes>
+      <segment>
+        <source>SEMERENA_DEV.sys · Portafolio</source>
+        <target>SEMERENA_DEV.sys · Portfolio</target>
+      </segment>
+    </unit>
+    <unit id="metaPortada">
+      <notes>
+        <note category="location">src/app/portafolio/portafolio.ts:39</note>
+      </notes>
+      <segment>
+        <source>Ingeniería que se puede usar: dos apps reales de SEMERENA_DEV.sys, hechas con Angular.</source>
+        <target>Engineering you can actually use: two real apps by SEMERENA_DEV.sys, built with Angular.</target>
+      </segment>
+    </unit>
+    <unit id="proxTitulo">
+      <notes>
+        <note category="location">src/app/proximamente/proximamente.ts:11,12</note>
+      </notes>
+      <segment>
+        <source>En construcción</source>
+        <target>Under construction</target>
+      </segment>
+    </unit>
+    <unit id="proxTexto">
+      <notes>
+        <note category="location">src/app/proximamente/proximamente.ts:12,13</note>
+      </notes>
+      <segment>
+        <source>Esta app se está construyendo según su especificación. Vuelve pronto.</source>
+        <target>This app is being built from its spec. Check back soon.</target>
+      </segment>
+    </unit>
+    <unit id="volver">
+      <notes>
+        <note category="location">src/app/proximamente/proximamente.ts:13,15</note>
+      </notes>
+      <segment>
+        <source>Volver al portafolio</source>
+        <target>Back to the portfolio</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
