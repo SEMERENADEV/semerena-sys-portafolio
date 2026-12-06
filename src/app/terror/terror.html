@@ -3,9 +3,9 @@
 
   <header class="marquesina">
     <div class="contenedor fila">
-      <a routerLink="/terror" class="logo" aria-label="VHS Videoclub">
-        <span class="rec">● REC</span>
-        <span class="nombre">VHS <b>Videoclub</b></span>
+      <a routerLink="/terror" class="logo">
+        <img [src]="'vhs/vhs-wordmark-' + idioma + '.svg'" alt="VHS Videoclub" width="352" height="54" />
+        <span class="rec" aria-hidden="true">● REC</span>
       </a>
       <form class="buscador" role="search" (submit)="buscar($event, q.value)">
         <label for="vhs-q" class="oculto" i18n="@@vhsBuscarEtiqueta">Buscar una película de terror</label>
@@ -19,6 +19,7 @@
   <router-outlet />
 
   <footer class="contenedor atribucion">
+    <img class="pie-logo" [src]="'vhs/vhs-pie-' + idioma + '.svg'" alt="VHS Videoclub" width="320" height="26" loading="lazy" />
     <p class="mono" i18n="@@vhsRebobine">Por favor, rebobine antes de devolver.</p>
     <p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     <p i18n="@@vhsAtribucion">Datos y pósters: <a href="https://www.themoviedb.org" rel="noopener">TMDB</a>. «Dónde verlo»: <a href="https://www.justwatch.com" rel="noopener">JustWatch</a>. Video de dominio público: <a href="https://archive.org" rel="noopener">Internet Archive</a>.</p>

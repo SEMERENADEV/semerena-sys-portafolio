@@ -23,8 +23,8 @@ import { CUSTOM_ELEMENTS_SCHEMA, Component, afterNextRender, input, signal } fro
   styles: `
     :host { display: block; }
     .piel { display: block; width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: 10px;
-      --media-accent-color: #FF4D4D; --media-accent-text-color: #fff; --media-border-radius: 10px;
-      --media-border-color: #C0141E; --media-object-fit: contain; --media-font-family: Inter, system-ui, sans-serif; }
+      --media-accent-color: #E09F3E; --media-accent-text-color: #0A0B0E; --media-border-radius: 10px;
+      --media-border-color: #9E2A2B; --media-object-fit: contain; --media-font-family: Inter, system-ui, sans-serif; }
     .cargando { display: grid; place-items: center; color: var(--muted); }
   `,
 })

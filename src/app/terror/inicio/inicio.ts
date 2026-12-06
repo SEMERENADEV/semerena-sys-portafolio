@@ -30,9 +30,9 @@ interface Fila {
   `,
   styles: `
     .heroe { padding: 3.5rem 0 1rem; }
-    .cinta { margin: 0; color: var(--vhs-rojo-claro); letter-spacing: .08em; }
-    h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin: .5rem 0 1rem; text-transform: uppercase; letter-spacing: .02em;
-      text-shadow: 2px 0 rgb(255 0 60 / .55), -2px 0 rgb(0 220 255 / .35); }
+    .cinta { margin: 0; color: var(--vhs-ambar); letter-spacing: .08em; }
+    h1 { font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: .95; margin: .5rem 0 1rem; text-transform: uppercase; letter-spacing: .02em;
+      text-shadow: 3px 3px 0 var(--vhs-carmesi), 4px 4px 0 var(--vhs-ambar); }
     .bajada { max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
     .sellos { display: flex; gap: .5rem; flex-wrap: wrap; }
   `,

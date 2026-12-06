@@ -1,27 +1,40 @@
-/* Tema VHS Videoclub (estética de VHS to the Edge): negro, rojo y estática. */
+/* Tema VHS Videoclub con la identidad oficial de VHS to the Edge (Figma, Design System):
+   Void Black, Edge Crimson, Analog Amber, Menace Purple · Bebas Neue + Share Tech Mono. */
 :host {
-  --vhs-negro: #0B0B0D;
-  --vhs-panel: #17161A;
-  --vhs-rojo: #C0141E;
-  --vhs-rojo-claro: #FF4D4D;
-  --vhs-hueso: #EDE6D6;
+  --vhs-negro: #0A0B0E;
+  --vhs-panel: #15161B;
+  --vhs-carmesi: #9E2A2B;
+  --vhs-ambar: #E09F3E;
+  --vhs-morado: #431E3D;
+  --vhs-moho: #162F24;
+  --vhs-tinta: #F2EFEA;
+  --vhs-tinta-2: #A9A6A2;
   /* Reutiliza los tokens globales para que los componentes compartidos tomen el tema. */
   --bg: var(--vhs-negro);
   --surface: var(--vhs-panel);
-  --text: var(--vhs-hueso);
-  --muted: #9A928A;
-  --accent: var(--vhs-rojo-claro);
-  --tarjeta-acento: var(--vhs-rojo-claro);
-  --swiper-theme-color: var(--vhs-rojo-claro);
+  --text: var(--vhs-tinta);
+  --muted: var(--vhs-tinta-2);
+  --accent: var(--vhs-ambar);
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --tarjeta-acento: var(--vhs-ambar);
+  --swiper-theme-color: var(--vhs-ambar);
   display: block;
 }
 
-.vhs { position: relative; min-height: 100vh; background: var(--vhs-negro); color: var(--vhs-hueso); padding-bottom: 1rem; }
-.vhs a { color: var(--vhs-rojo-claro); }
+/* Fuentes de la marca alojadas en el sitio (licencia OFL): sin depender de Google Fonts. */
+@font-face { font-family: "Bebas Neue"; src: url("./fuentes/bebas-neue-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url("./fuentes/share-tech-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Bebas Neue solo tiene un peso: sin negritas sintéticas en los títulos de la app. */
+:host ::ng-deep :is(h1, h2) { font-weight: 400; letter-spacing: .03em; }
+
+.vhs { position: relative; min-height: 100vh; background: var(--vhs-negro); color: var(--vhs-tinta); padding-bottom: 1rem; }
+.vhs a { color: var(--vhs-ambar); }
 
 /* Estática y líneas de barrido muy suaves (sin animación si el usuario lo pide). */
 .estatica {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .07;
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .06;
   background:
     repeating-linear-gradient(0deg, rgb(255 255 255 / .35) 0 1px, transparent 1px 3px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -31,29 +44,31 @@
 @media (prefers-reduced-motion: reduce) { .estatica { animation: none; } }
 .vhs > :not(.estatica) { position: relative; z-index: 1; }
 
-.marquesina { border-bottom: 2px solid var(--vhs-rojo); background: linear-gradient(180deg, #000, var(--vhs-negro)); }
+.marquesina { border-bottom: 3px solid var(--vhs-carmesi);
+  background: radial-gradient(ellipse 60% 120% at 15% 0%, rgb(67 30 61 / .7), transparent 70%), #000; }
 .fila { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding: .9rem 0; }
-.logo { display: flex; align-items: baseline; gap: .6rem; text-decoration: none; }
-.rec { font: 600 .8rem var(--font-mono); color: var(--vhs-rojo-claro); animation: rec 1.4s steps(1) infinite; }
+.logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+.logo img { height: 54px; width: auto; display: block; }
+.rec { font: .8rem var(--font-mono); color: var(--vhs-carmesi); animation: rec 1.4s steps(1) infinite; white-space: nowrap; }
 @keyframes rec { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .rec { animation: none; } }
-.nombre { font: 600 1.5rem var(--font-display); color: var(--vhs-hueso); letter-spacing: .06em; text-transform: uppercase; }
-.nombre b { color: var(--vhs-rojo-claro); font-weight: 600; }
 
 .buscador { display: flex; flex: 1 1 260px; max-width: 420px; }
 .buscador input {
-  flex: 1; min-width: 0; padding: .6rem .8rem; border: 1px solid #3A3636; border-right: 0; border-radius: 6px 0 0 6px;
-  background: #000; color: var(--vhs-hueso); font: inherit;
+  flex: 1; min-width: 0; padding: .6rem .8rem; border: 1px solid #34343C; border-right: 0; border-radius: 6px 0 0 6px;
+  background: #000; color: var(--vhs-tinta); font: inherit;
 }
-.buscador input:focus-visible { outline: 2px solid var(--vhs-rojo-claro); outline-offset: -2px; }
+.buscador input::placeholder { color: var(--vhs-tinta-2); font-family: var(--font-mono); }
+.buscador input:focus-visible { outline: 2px solid var(--vhs-ambar); outline-offset: -2px; }
 .buscador button {
-  padding: .6rem 1rem; border: 0; border-radius: 0 6px 6px 0; background: var(--vhs-rojo); color: #fff;
-  font: 600 .95rem var(--font-body); cursor: pointer;
+  padding: .6rem 1rem; border: 0; border-radius: 0 6px 6px 0; background: var(--vhs-carmesi); color: var(--vhs-tinta);
+  font: 1.15rem/1 var(--font-display); letter-spacing: .06em; cursor: pointer;
 }
-.buscador button:hover { background: var(--vhs-rojo-claro); }
+.buscador button:hover { background: #B83334; }
 
-.atribucion { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #2A2727; color: var(--muted); font-size: .85rem; }
+.atribucion { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #26262D; color: var(--vhs-tinta-2); font-size: .85rem; }
 .atribucion p { margin: .4rem 0; }
-.atribucion .mono { color: var(--vhs-rojo-claro); letter-spacing: .05em; }
+.atribucion .pie-logo { height: 26px; width: auto; display: block; margin-bottom: .75rem; }
+.atribucion .mono { color: var(--vhs-ambar); letter-spacing: .08em; }
 
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
