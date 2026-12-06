@@ -1,29 +1,118 @@
+/* Ficha «caja de renta» (mock-up aprobado): estuche VHS, tarjeta de renta, tele de los 90 y estante de lomos. */
 .caja { padding: 3rem 0; }
-.aviso { color: var(--muted); }
+.aviso, .sub { color: var(--muted); }
+.sub { margin: 0 0 1rem; }
+.tc { margin: 0; color: var(--vhs-ambar); letter-spacing: .08em; font-size: .95rem; }
 
-.cabecera { background: #000 center / cover no-repeat; position: relative; }
-.cabecera::before { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(11 11 13 / .97) 0 35%, rgb(11 11 13 / .8)), linear-gradient(0deg, var(--vhs-negro), transparent 40%); }
-.ficha { position: relative; display: grid; gap: 1.5rem; padding: 2.5rem 0; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .ficha { grid-template-columns: 240px 1fr; gap: 2.5rem; padding: 4rem 0; } }
-.poster img { width: 100%; max-width: 240px; height: auto; border-radius: 8px; box-shadow: 0 0 0 2px var(--vhs-carmesi), 0 20px 40px rgb(0 0 0 / .6); }
-@media (max-width: 719px) { .poster img { max-width: 160px; } }
+/* 1-3 · cabecera */
+.cabecera {
+  background:
+    radial-gradient(ellipse 70% 90% at 22% 30%, rgb(67 30 61 / .85), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px), var(--vhs-negro);
+  padding: 1.5rem 0 3rem;
+}
+.migas { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.migas a { color: var(--muted); }
+.ficha { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .ficha { grid-template-columns: 280px minmax(0, 1fr); gap: 3rem; } }
 
-.cinta { margin: 0; color: var(--vhs-ambar); letter-spacing: .08em; }
-h1 { font-size: clamp(2.8rem, 7vw, 4.6rem); line-height: .95; text-shadow: 3px 3px 0 var(--vhs-carmesi); margin: .3rem 0 .2rem; text-transform: uppercase; }
-.original { margin: 0 0 1rem; color: var(--muted); font-style: italic; }
-.hechos { display: grid; gap: .35rem; margin: 1rem 0; }
-.hechos div { display: flex; gap: .5rem; flex-wrap: wrap; }
-.hechos dt { color: var(--muted); min-width: 7.5rem; }
-.hechos dd { margin: 0; }
-.sinopsis { max-width: 65ch; font-size: 1.05rem; }
+.estuche {
+  position: relative; max-width: 280px; aspect-ratio: 2 / 3.15; border-radius: 6px; background: #111;
+  padding: 10px 10px 10px 34px; box-shadow: inset 0 0 0 2px #2b2b30, 0 24px 50px rgb(0 0 0 / .6);
+}
+.estuche::before {
+  content: ""; position: absolute; inset: 10px auto 10px 8px; width: 18px; border-radius: 3px;
+  background: repeating-linear-gradient(180deg, #1c1c21 0 6px, #232329 6px 7px);
+}
+.estuche img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; display: block; }
+.sin-poster { display: grid; place-items: center; height: 100%; padding: 1rem; text-align: center; font: 2rem/1 var(--font-display); background: var(--vhs-morado); border-radius: 3px; }
+.etiqueta {
+  position: absolute; right: -10px; top: 22px; transform: rotate(6deg); max-width: 9.5rem;
+  background: var(--vhs-ambar); color: #111; padding: 6px 10px; font-size: .9rem; line-height: 1.15; border-radius: 3px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / .5);
+}
+@media (max-width: 819px) { .estuche { max-width: 180px; } }
 
+h1 {
+  font-size: clamp(3rem, 9vw, 6.4rem); line-height: .92; margin: .4rem 0 .3rem;
+  text-shadow: 3px 0 var(--vhs-carmesi), -2px 0 rgb(224 159 62 / .35);
+}
+.original { color: var(--muted); margin: 0 0 1.25rem; font-size: 1.05rem; }
+.hechos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 1px; margin: 0 0 1.25rem;
+  background: #2a2a31; border: 1px solid #2a2a31; border-radius: 8px; overflow: hidden;
+}
+.hechos div { background: var(--vhs-panel); padding: .6rem .9rem; }
+.hechos dt { color: var(--vhs-ambar); font-size: .8rem; letter-spacing: .06em; }
+.hechos dd { margin: .1rem 0 0; font-weight: 600; }
+.sinopsis { max-width: 62ch; font-size: 1.05rem; margin: 0 0 1.1rem; }
+
+/* 4-5 · tarjeta de renta y función de medianoche */
+.dos { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+@media (min-width: 900px) { .dos:not(.una) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .dos.una { max-width: 640px; } }
+h2 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; margin: 0 0 .3rem; }
 .bloque { margin-top: 2.5rem; }
-.bloque h3 { font-size: 1rem; color: var(--muted); margin: 1.25rem 0 .5rem; font-family: var(--font-body); }
-.medianoche h2::before { content: "● "; color: var(--vhs-ambar); }
-.proveedores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
-.proveedores li { display: flex; align-items: center; gap: .5rem; padding: .35rem .75rem .35rem .35rem;
-  background: var(--surface); border-radius: 10px; font-weight: 600; }
-.proveedores img { border-radius: 8px; }
-.boton { margin-top: 1.25rem; background: var(--vhs-carmesi); color: #fff !important; }
-.justwatch { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
+.dos .bloque { margin-top: 0; }
+
+.tarjeta { background: #F2EFEA; color: #1a1a1a; border-radius: 6px; padding: 1rem 1.1rem .8rem; box-shadow: 0 18px 40px rgb(0 0 0 / .5); }
+.tarjeta a { color: var(--vhs-carmesi); }
+.tarjeta-cab {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
+  border-bottom: 2px solid #1a1a1a; padding-bottom: .45rem; margin-bottom: .3rem; font-size: .9rem;
+}
+.tarjeta-cab b { font: 400 1.6rem/1 var(--font-display); letter-spacing: .04em; color: var(--vhs-carmesi); }
+.renglon {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: center;
+  padding: .6rem 0; border-bottom: 1px dashed #b9b3a8;
+}
+.renglon:last-of-type { border-bottom: 0; }
+.logo-p { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.letra { display: grid; place-items: center; background: var(--vhs-carmesi); color: #fff; font: 1.3rem var(--font-display); }
+.nombre { display: flex; flex-direction: column; }
+.nombre a, .nombre strong { font-weight: 600; }
+.nombre small { color: #6b655c; font-size: .82rem; }
+.sello-renta {
+  font: 1.2rem/1 var(--font-display); letter-spacing: .06em; padding: .3rem .55rem; border: 2.5px solid;
+  border-radius: 4px; transform: rotate(-4deg); white-space: nowrap; color: var(--vhs-carmesi);
+}
+.sello-renta[data-tipo='gratis'] { color: #1f7a45; }
+.sello-renta[data-tipo='suscripcion'] { color: #2a4fb0; }
+.vacio { margin: .8rem 0; color: #6b655c; }
+.pie-tarjeta { font-size: .8rem; color: #6b655c; margin: .6rem 0 0; }
+.boton.rojo { margin-top: 1rem; background: var(--vhs-carmesi); color: var(--vhs-tinta) !important; }
+
+.tele {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 10px solid #1b1b20;
+  background: radial-gradient(ellipse at 50% 45%, #2a2a30, #050506 75%);
+}
+.tele app-reproductor { height: 100%; }
+.sin-senal { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 1rem; color: var(--vhs-tinta); }
+.sin-senal p { font-family: var(--font-body); color: var(--muted); margin: 0; }
+
+/* 6 · podcast */
+.podcast {
+  display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; border-radius: 6px;
+  background: linear-gradient(90deg, var(--vhs-morado), var(--vhs-panel)); border-left: 4px solid var(--vhs-carmesi);
+}
+.podcast .ic { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--vhs-carmesi); display: grid; place-items: center; font: 1.3rem var(--font-display); }
+.podcast p { margin: .2rem 0 0; }
+
+/* 7 · estante de lomos */
+.estante {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px;
+  border-bottom: 10px solid #2a1d17;
+}
+.lomo {
+  flex: 0 0 74px; height: 250px; scroll-snap-align: start; border-radius: 3px; text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 0;
+  color: var(--vhs-tinta) !important; box-shadow: inset -6px 0 0 rgb(0 0 0 / .25); transition: transform .15s;
+}
+.lomo:hover, .lomo:focus-visible { transform: translateY(-6px); }
+.lomo span {
+  writing-mode: vertical-rl; transform: rotate(180deg); font: 1.35rem/1 var(--font-display); letter-spacing: .04em;
+  max-height: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lomo em { font-style: normal; font-size: .75rem; }
+@media (prefers-reduced-motion: reduce) { .lomo { transition: none; } .lomo:hover { transform: none; } }
+
+.volver { margin-top: 2.5rem; }

@@ -38,6 +38,33 @@ const DOMINIO_PUBLICO: { tmdb: number; archivo: string | null }[] = [
   { tmdb: 10331, archivo: null }, // La noche de los muertos vivientes (1968)
 ];
 
+/**
+ * Películas completas subidas por canales OFICIALES de YouTube (distribuidoras verificadas).
+ * Revisadas una por una por Georgie y Claude (SEO-SYS-001 §7). Se emparejan con TMDB por título original y año.
+ */
+const YOUTUBE_OFICIAL: { titulos: string[]; anio: number; video: string; canal: string }[] = [
+  { titulos: ['maniac cop 2'], anio: 1990, video: 'N7uOkzNt8ik', canal: 'FilmRise Movies' },
+  { titulos: ['maniac cop 3', 'maniac cop iii'], anio: 1993, video: 'knTwPrTUyB8', canal: 'FilmRise Movies' },
+  { titulos: ['scarecrows'], anio: 1988, video: 'Q3Mj7qxt7-8', canal: 'Popcornflix' },
+  { titulos: ['djinn'], anio: 2013, video: 'uh3--b8EJAc', canal: 'Popcornflix' },
+  { titulos: ['lair'], anio: 2021, video: '_9uzCpsANQs', canal: 'Popcornflix' },
+  { titulos: ['scream at the devil'], anio: 2015, video: '6kaW6NKsPuQ', canal: 'Popcornflix' },
+];
+
+/** Episodios de VHS to the Edge donde se comentó la película (id de TMDB → episodio). Se llena conforme salen. */
+const PODCAST: Record<number, { episodio: string; youtube?: string; spotify?: string }> = {};
+
+const normalizar = (t: string) =>
+  t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+function youtubeOficial(tituloOriginal: string, anioPeli: number | null) {
+  const t = normalizar(tituloOriginal);
+  const v = YOUTUBE_OFICIAL.find(
+    (y) => anioPeli !== null && Math.abs(y.anio - anioPeli) <= 1 && y.titulos.some((k) => t === k || t.startsWith(k + ' ')),
+  );
+  return v ? { video: v.video, canal: v.canal, enlace: `https://www.youtube.com/watch?v=${v.video}` } : null;
+}
+
 class ErrorApi extends Error {
   constructor(public estado: number, mensaje: string) {
     super(mensaje);
@@ -166,6 +193,7 @@ interface DetalleTmdb extends PeliculaTmdb {
   runtime?: number | null;
   genres?: { id: number; name: string }[];
   credits?: { crew: { job: string; name: string }[] };
+  recommendations?: { results: PeliculaTmdb[] };
   'watch/providers'?: {
     results?: Record<
       string,
@@ -203,7 +231,7 @@ async function videoArchivo(identificador: string): Promise<string | null> {
 async function pelicula(env: Env, id: number, idioma: string) {
   const p = await tmdb<DetalleTmdb>(env, `/movie/${id}`, {
     language: idioma,
-    append_to_response: 'credits,watch/providers',
+    append_to_response: 'credits,watch/providers,recommendations',
   });
 
   let sinopsis = p.overview ?? '';
@@ -236,6 +264,12 @@ async function pelicula(env: Env, id: number, idioma: string) {
           compra: proveedores(mx.buy),
         }
       : null,
+    youtubeOficial: youtubeOficial(p.original_title, anio(p.release_date)),
+    podcast: PODCAST[id] ?? null,
+    recomendaciones: (p.recommendations?.results ?? [])
+      .filter((r) => r.genre_ids?.includes(TERROR))
+      .slice(0, 10)
+      .map(tarjeta),
     dominioPublico: dp
       ? {
           pagina: dp.archivo ? `https://archive.org/details/${encodeURIComponent(dp.archivo)}` : null,

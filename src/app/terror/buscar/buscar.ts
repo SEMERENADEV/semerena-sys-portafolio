@@ -1,7 +1,7 @@
 import { Component, DestroyRef, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
-import { Title } from '@angular/platform-browser';
+import { Seo } from '../../compartido/seo';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { Tarjeta } from '../../compartido/modelos';
@@ -65,7 +65,13 @@ export class Buscar {
   protected readonly resultados = signal<Tarjeta[]>([]);
 
   constructor() {
-    inject(Title).setTitle($localize`:@@vhsTituloBuscar:Buscar · VHS Videoclub`);
+    // Las páginas de resultados no se indexan (Google prefiere las fichas).
+    inject(Seo).aplicar({
+      titulo: $localize`:@@vhsTituloBuscar:Buscar · VHS Videoclub`,
+      descripcion: $localize`:@@vhsDescBuscar:Busca cualquier película de terror y descubre dónde verla en México.`,
+      ruta: '/terror/buscar/',
+      indexar: false,
+    });
     const destruir = inject(DestroyRef);
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 

@@ -4,38 +4,61 @@
   }
   @case ('error') {
     <section class="contenedor caja">
-      <h1 class="cursor" i18n="@@vhsFichaErrorTitulo">Esta cinta no está en el estante</h1>
+      <p class="mono tc">■ STOP · NO SIGNAL</p>
+      <h1 i18n="@@vhsFichaErrorTitulo">Esta cinta no está en el estante</h1>
       <p class="aviso" i18n="@@vhsFichaErrorTexto">No pudimos cargar la película. Puede que no exista o que TMDB no responda ahora.</p>
       <a class="boton secundario" routerLink="/terror" i18n="@@vhsVolver">Volver al videoclub</a>
     </section>
   }
-  @case ('lista') {
-    @let p = peli()!;
-    <article>
-      <header class="cabecera" [style.background-image]="p.fondo ? 'url(' + p.fondo + ')' : null">
-        <div class="contenedor ficha">
-          <div class="poster">
-            @if (p.poster) {
-              <img [src]="p.poster" [alt]="p.titulo" width="342" height="513" />
-            }
+}
+
+@if (peli(); as p) {
+  <article>
+    <!-- 1-3 · Caja de renta: migas, estuche VHS con el póster, título y datos -->
+    <header class="cabecera">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Migas de pan" i18n-aria-label="@@vhsMigas">
+          <a routerLink="/terror">VHS Videoclub</a>
+          <span aria-hidden="true">›</span>
+          @if (p.dominioPublico) {
+            <span i18n="@@vhsFilaDominio">Clásicos de dominio público</span>
+            <span aria-hidden="true">›</span>
+          }
+          <span aria-current="page">{{ p.titulo }}</span>
+        </nav>
+
+        <div class="ficha">
+          <div class="estuche-col">
+            <div class="estuche">
+              @if (p.poster) {
+                <img [src]="p.poster" [alt]="p.titulo" width="342" height="513" />
+              } @else {
+                <span class="sin-poster">{{ p.titulo }}</span>
+              }
+              @if (etiqueta(); as e) {
+                <span class="etiqueta mono">{{ e }}</span>
+              }
+            </div>
           </div>
+
           <div class="datos">
-            <p class="mono cinta">
-              VHS@if (p.anio) { · {{ p.anio }}}@if (p.duracion) { · {{ p.duracion }} min}
-            </p>
+            <p class="tc mono">▶ PLAY · SP@if (p.anio) { · {{ p.anio }}}@if (p.duracion) { · {{ p.duracion }} MIN}</p>
             <h1>{{ p.titulo }}</h1>
             @if (p.tituloOriginal && p.tituloOriginal !== p.titulo) {
               <p class="original">{{ p.tituloOriginal }}</p>
             }
             <dl class="hechos">
               @if (p.direccion.length) {
-                <div><dt i18n="@@vhsDireccion">Dirección</dt><dd>{{ p.direccion.join(', ') }}</dd></div>
+                <div><dt class="mono" i18n="@@vhsDireccionMay">DIRECCIÓN</dt><dd>{{ p.direccion.join(', ') }}</dd></div>
               }
               @if (p.calificacion) {
-                <div><dt i18n="@@vhsCalificacion">Calificación</dt><dd>★ {{ p.calificacion | number: '1.1-1' }} / 10 · <span i18n="@@vhsVotos">{{ p.votos | number }} votos</span></dd></div>
+                <div><dt class="mono" i18n="@@vhsCalificacionMay">CALIFICACIÓN</dt><dd>★ {{ p.calificacion | number: '1.1-1' }} / 10</dd></div>
               }
               @if (p.generos.length) {
-                <div><dt i18n="@@vhsGeneros">Géneros</dt><dd>{{ p.generos.join(' · ') }}</dd></div>
+                <div><dt class="mono" i18n="@@vhsGeneroMay">GÉNERO</dt><dd>{{ p.generos.slice(0, 2).join(' · ') }}</dd></div>
+              }
+              @if (p.votos) {
+                <div><dt class="mono" i18n="@@vhsVotosMay">VOTOS</dt><dd>{{ p.votos | number }}</dd></div>
               }
             </dl>
             @if (p.sinopsisEnIngles) {
@@ -47,52 +70,101 @@
             <app-sello host="alice" />
           </div>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <div class="contenedor">
+    <div class="contenedor">
+      <div class="dos" [class.una]="!p.dominioPublico">
+        <!-- 4 · Tarjeta de renta: dónde verla en México -->
+        <section class="bloque">
+          <h2 i18n="@@vhsDondeVerlaMx">Dónde verla en México</h2>
+          <p class="sub" i18n="@@vhsTarjetaSub">La tarjeta de renta del videoclub: gratis primero.</p>
+          <div class="tarjeta">
+            <div class="tarjeta-cab"><b i18n="@@vhsTarjetaRenta">Tarjeta de renta</b><span class="mono">MX · {{ mesAnio }}</span></div>
+            @for (r of renglones(); track r.nombre + r.sello) {
+              <div class="renglon">
+                @if (r.logo) {
+                  <img class="logo-p" [src]="r.logo" alt="" width="40" height="40" loading="lazy" />
+                } @else {
+                  <span class="logo-p letra" aria-hidden="true">{{ r.nombre.slice(0, 1) }}</span>
+                }
+                <div class="nombre">
+                  @if (r.enlace) {
+                    <a [href]="r.enlace" [attr.rel]="r.enlace.startsWith('http') ? 'noopener' : null" [attr.target]="r.enlace.startsWith('http') ? '_blank' : null">{{ r.nombre }}</a>
+                  } @else {
+                    <strong>{{ r.nombre }}</strong>
+                  }
+                  <small>{{ r.detalle }}</small>
+                </div>
+                <span class="sello-renta" [attr.data-tipo]="r.sello">{{ textoSello[r.sello] }}</span>
+              </div>
+            } @empty {
+              <p class="vacio" i18n="@@vhsSinPlataformas">Por ahora no aparece en plataformas de México.</p>
+            }
+            <p class="pie-tarjeta" i18n="@@vhsJustwatch">Datos de disponibilidad de <a href="https://www.justwatch.com" rel="noopener">JustWatch</a>, vía TMDB.</p>
+          </div>
+          @if (p.dondeVerlo?.enlace; as enlace) {
+            <a class="boton rojo" [href]="enlace" rel="noopener" target="_blank" i18n="@@vhsVerOpciones">Ver enlaces a las plataformas</a>
+          }
+        </section>
+
+        <!-- 5 · Función de medianoche (solo dominio público verificado) -->
         @if (p.dominioPublico) {
-          <section class="bloque medianoche">
-            <h2 i18n="@@vhsFuncionTitulo">Función de medianoche · dominio público</h2>
-            @if (p.dominioPublico.video) {
-              <app-reproductor [src]="p.dominioPublico.video" [poster]="p.fondo" [titulo]="p.titulo" />
-              <p class="aviso">
-                <span i18n="@@vhsFuenteArchivo">Fuente:</span>
-                <a [href]="p.dominioPublico.pagina" rel="noopener">Internet Archive</a>
-              </p>
-            } @else {
-              <p class="aviso" i18n="@@vhsVerificando">Alice todavía está verificando la copia de Internet Archive. Muy pronto podrás verla aquí.</p>
+          <section class="bloque" id="funcion">
+            <h2 i18n="@@vhsFuncionMedianoche">Función de medianoche</h2>
+            <p class="sub" i18n="@@vhsFuncionSub">Película de dominio público: se ve aquí mismo.</p>
+            <div class="tele">
+              @if (p.dominioPublico.video) {
+                <app-reproductor [src]="p.dominioPublico.video" [poster]="p.fondo" [titulo]="p.titulo" />
+              } @else {
+                <div class="sin-senal mono">
+                  <span>▶ PLAY · SP 00:00:00</span>
+                  <p i18n="@@vhsVerificando">Alice todavía está verificando la copia de Internet Archive. Muy pronto podrás verla aquí.</p>
+                </div>
+              }
+            </div>
+            @if (p.dominioPublico.pagina) {
+              <p class="sub"><span i18n="@@vhsFuenteArchivo">Fuente:</span> <a [href]="p.dominioPublico.pagina" rel="noopener">Internet Archive</a></p>
             }
           </section>
         }
-
-        <section class="bloque">
-          <h2 i18n="@@vhsDondeVerlo">Dónde verlo en México</h2>
-          @let gs = grupos(p);
-          @if (gs.length) {
-            @for (g of gs; track g.titulo) {
-              <h3>{{ g.titulo }}</h3>
-              <ul class="proveedores">
-                @for (prov of g.lista; track prov.nombre) {
-                  <li>
-                    @if (prov.logo) {
-                      <img [src]="prov.logo" alt="" width="46" height="46" loading="lazy" />
-                    }
-                    <span>{{ prov.nombre }}</span>
-                  </li>
-                }
-              </ul>
-            }
-            @if (p.dondeVerlo?.enlace; as enlace) {
-              <a class="boton" [href]="enlace" rel="noopener" target="_blank" i18n="@@vhsVerOpciones">Ver enlaces a las plataformas</a>
-            }
-          } @else {
-            <p class="aviso" i18n="@@vhsSinPlataformas">Por ahora no aparece en plataformas de México.</p>
-          }
-          <p class="justwatch" i18n="@@vhsJustwatch">Datos de disponibilidad de <a href="https://www.justwatch.com" rel="noopener">JustWatch</a>, vía TMDB.</p>
-        </section>
-
-        <p><a routerLink="/terror" i18n="@@vhsVolver">Volver al videoclub</a></p>
       </div>
-    </article>
-  }
+
+      <!-- 6 · Lo vimos en el podcast -->
+      @if (p.podcast; as ep) {
+        <section class="bloque">
+          <h2 i18n="@@vhsLoVimos">Lo vimos en el podcast</h2>
+          <div class="podcast">
+            <span class="ic">VHS</span>
+            <div>
+              <strong>VHS to the Edge · {{ ep.episodio }}</strong>
+              <p>
+                @if (ep.spotify) { <a [href]="ep.spotify" rel="noopener">Spotify</a> }
+                @if (ep.spotify && ep.youtube) { · }
+                @if (ep.youtube) { <a [href]="ep.youtube" rel="noopener">YouTube</a> }
+              </p>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- 7 · Estante: si te gustó, renta también -->
+      @if (p.recomendaciones?.length) {
+        <section class="bloque">
+          <h2 i18n="@@vhsRentaTambien">Si te gustó, renta también</h2>
+          <div class="estante">
+            @for (r of p.recomendaciones; track r.id; let i = $index) {
+              <a class="lomo" [routerLink]="['/terror/pelicula', r.id]" [style.background]="colores[i % colores.length]" [attr.aria-label]="r.titulo">
+                <em class="mono">{{ r.anio }}</em>
+                <span>{{ r.titulo }}</span>
+                <em class="mono">VHS</em>
+              </a>
+            }
+          </div>
+        </section>
+      }
+
+      <p class="volver"><a routerLink="/terror" i18n="@@vhsVolver">Volver al videoclub</a></p>
+    </div>
+  </article>
 }

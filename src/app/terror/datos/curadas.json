@@ -1,0 +1,25 @@
+{
+  "nota": "Fichas curadas que salen prerenderizadas para Google (SEO-SYS-001). ids = TMDB verificados; listas = filas de la portada; busquedas = títulos por nombre y año.",
+  "ids": [653, 234, 10331],
+  "listas": ["elm-street", "slashers-80", "gratis-mx", "dominio-publico"],
+  "busquedas": [
+    { "q": "Halloween", "anio": 1978 },
+    { "q": "Friday the 13th", "anio": 1980 },
+    { "q": "Scream", "anio": 1996 },
+    { "q": "Child's Play", "anio": 1988 },
+    { "q": "Hellraiser", "anio": 1987 },
+    { "q": "The Texas Chain Saw Massacre", "anio": 1974 },
+    { "q": "Black Christmas", "anio": 1974 },
+    { "q": "Brainscan", "anio": 1994 },
+    { "q": "Maniac Cop", "anio": 1988 },
+    { "q": "Maniac Cop 2", "anio": 1990 },
+    { "q": "Maniac Cop 3", "anio": 1993 },
+    { "q": "Scarecrows", "anio": 1988 },
+    { "q": "Djinn", "anio": 2013 },
+    { "q": "Lair", "anio": 2021 },
+    { "q": "Scream at the Devil", "anio": 2015 },
+    { "q": "Silent Night, Deadly Night", "anio": 1984 },
+    { "q": "Terrifier", "anio": 2016 },
+    { "q": "Evil Dead", "anio": 1981 }
+  ]
+}

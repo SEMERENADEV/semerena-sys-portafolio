@@ -1,8 +1,8 @@
 import { Component, afterNextRender, inject, signal } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { EstadoLista } from '../../compartido/modelos';
 import { Carrusel } from '../../compartido/carrusel/carrusel';
 import { Sello } from '../../compartido/sello';
+import { Seo } from '../../compartido/seo';
 import { ClaveLista, TerrorApi } from '../terror-api';
 
 interface Fila {
@@ -66,10 +66,24 @@ export class Inicio {
   protected readonly datos = signal<Partial<Record<ClaveLista, EstadoLista>>>({});
 
   constructor() {
-    inject(Title).setTitle($localize`:@@vhsTituloInicio:VHS Videoclub · Cine de terror y dónde verlo en México`);
-    inject(Meta).updateTag({
-      name: 'description',
-      content: $localize`:@@vhsMetaInicio:Catálogo de cine de terror: slashers de los 80, terror gratis y legal en México y clásicos de dominio público que puedes ver aquí.`,
+    const seo = inject(Seo);
+    seo.aplicar({
+      titulo: $localize`:@@vhsTituloInicio:VHS Videoclub · Cine de terror y dónde verlo en México`,
+      descripcion: $localize`:@@vhsMetaInicio:Catálogo de cine de terror: slashers de los 80, terror gratis y legal en México y clásicos de dominio público que puedes ver aquí.`,
+      ruta: '/terror/',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'VHS Videoclub',
+          url: seo.url('/terror/'),
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: seo.url('/terror/buscar?q={q}'),
+            'query-input': 'required name=q',
+          },
+        },
+      ],
     });
     // Los datos se piden solo en el navegador: el HTML prerenderizado sale con esqueletos.
     afterNextRender(() => {
