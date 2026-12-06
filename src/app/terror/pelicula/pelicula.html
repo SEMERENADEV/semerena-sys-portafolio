@@ -1,0 +1,98 @@
+@switch (vista().estado) {
+  @case ('cargando') {
+    <section class="contenedor caja"><p class="mono aviso" i18n="@@vhsBuscando">Rebobinando…</p></section>
+  }
+  @case ('error') {
+    <section class="contenedor caja">
+      <h1 class="cursor" i18n="@@vhsFichaErrorTitulo">Esta cinta no está en el estante</h1>
+      <p class="aviso" i18n="@@vhsFichaErrorTexto">No pudimos cargar la película. Puede que no exista o que TMDB no responda ahora.</p>
+      <a class="boton secundario" routerLink="/terror" i18n="@@vhsVolver">Volver al videoclub</a>
+    </section>
+  }
+  @case ('lista') {
+    @let p = peli()!;
+    <article>
+      <header class="cabecera" [style.background-image]="p.fondo ? 'url(' + p.fondo + ')' : null">
+        <div class="contenedor ficha">
+          <div class="poster">
+            @if (p.poster) {
+              <img [src]="p.poster" [alt]="p.titulo" width="342" height="513" />
+            }
+          </div>
+          <div class="datos">
+            <p class="mono cinta">
+              VHS@if (p.anio) { · {{ p.anio }}}@if (p.duracion) { · {{ p.duracion }} min}
+            </p>
+            <h1>{{ p.titulo }}</h1>
+            @if (p.tituloOriginal && p.tituloOriginal !== p.titulo) {
+              <p class="original">{{ p.tituloOriginal }}</p>
+            }
+            <dl class="hechos">
+              @if (p.direccion.length) {
+                <div><dt i18n="@@vhsDireccion">Dirección</dt><dd>{{ p.direccion.join(', ') }}</dd></div>
+              }
+              @if (p.calificacion) {
+                <div><dt i18n="@@vhsCalificacion">Calificación</dt><dd>★ {{ p.calificacion | number: '1.1-1' }} / 10 · <span i18n="@@vhsVotos">{{ p.votos | number }} votos</span></dd></div>
+              }
+              @if (p.generos.length) {
+                <div><dt i18n="@@vhsGeneros">Géneros</dt><dd>{{ p.generos.join(' · ') }}</dd></div>
+              }
+            </dl>
+            @if (p.sinopsisEnIngles) {
+              <p class="aviso" i18n="@@vhsSinopsisIngles">Sinopsis disponible solo en inglés.</p>
+            }
+            @if (p.sinopsis) {
+              <p class="sinopsis" [attr.lang]="p.sinopsisEnIngles ? 'en' : null">{{ p.sinopsis }}</p>
+            }
+            <app-sello host="alice" />
+          </div>
+        </div>
+      </header>
+
+      <div class="contenedor">
+        @if (p.dominioPublico) {
+          <section class="bloque medianoche">
+            <h2 i18n="@@vhsFuncionTitulo">Función de medianoche · dominio público</h2>
+            @if (p.dominioPublico.video) {
+              <app-reproductor [src]="p.dominioPublico.video" [poster]="p.fondo" [titulo]="p.titulo" />
+              <p class="aviso">
+                <span i18n="@@vhsFuenteArchivo">Fuente:</span>
+                <a [href]="p.dominioPublico.pagina" rel="noopener">Internet Archive</a>
+              </p>
+            } @else {
+              <p class="aviso" i18n="@@vhsVerificando">Alice todavía está verificando la copia de Internet Archive. Muy pronto podrás verla aquí.</p>
+            }
+          </section>
+        }
+
+        <section class="bloque">
+          <h2 i18n="@@vhsDondeVerlo">Dónde verlo en México</h2>
+          @let gs = grupos(p);
+          @if (gs.length) {
+            @for (g of gs; track g.titulo) {
+              <h3>{{ g.titulo }}</h3>
+              <ul class="proveedores">
+                @for (prov of g.lista; track prov.nombre) {
+                  <li>
+                    @if (prov.logo) {
+                      <img [src]="prov.logo" alt="" width="46" height="46" loading="lazy" />
+                    }
+                    <span>{{ prov.nombre }}</span>
+                  </li>
+                }
+              </ul>
+            }
+            @if (p.dondeVerlo?.enlace; as enlace) {
+              <a class="boton" [href]="enlace" rel="noopener" target="_blank" i18n="@@vhsVerOpciones">Ver enlaces a las plataformas</a>
+            }
+          } @else {
+            <p class="aviso" i18n="@@vhsSinPlataformas">Por ahora no aparece en plataformas de México.</p>
+          }
+          <p class="justwatch" i18n="@@vhsJustwatch">Datos de disponibilidad de <a href="https://www.justwatch.com" rel="noopener">JustWatch</a>, vía TMDB.</p>
+        </section>
+
+        <p><a routerLink="/terror" i18n="@@vhsVolver">Volver al videoclub</a></p>
+      </div>
+    </article>
+  }
+}

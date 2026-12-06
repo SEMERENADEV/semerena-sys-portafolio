@@ -1,9 +1,14 @@
-// Crea la página raíz "/" de Cloudflare Pages.
-// Angular genera /es/ y /en/, pero no la raíz: esta página manda al idioma
-// del navegador (inglés si lo prefiere; si no, español).
-import { writeFileSync } from 'node:fs';
+// Prepara la salida para Cloudflare Pages:
+// 1) La página raíz "/": Angular genera /es/ y /en/, pero no la raíz. Esta página manda al
+//    idioma del navegador (inglés si lo prefiere; si no, español).
+// 2) Las fichas /terror/pelicula/:id se dibujan en el navegador (RenderMode.Client): se copia la
+//    página base sin prerender (index.csr.html) a /<idioma>/terror/pelicula/ y _redirects manda ahí
+//    cualquier /<idioma>/terror/pelicula/<id>.
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const salida = 'dist/semerena-sys-portafolio/browser';
+const idiomas = ['es', 'en'];
+
 const raiz = `<!doctype html>
 <html lang="es">
 <head>
@@ -26,4 +31,21 @@ const raiz = `<!doctype html>
 </html>
 `;
 writeFileSync(`${salida}/index.html`, raiz);
-console.log('postbuild: index.html de la raíz escrito en', salida);
+
+// Rutas que se dibujan en el navegador (deben coincidir con RenderMode.Client en app.routes.server.ts).
+const rutasCliente = ['terror/pelicula'];
+const reglas = [];
+for (const idioma of idiomas) {
+  const base = `${salida}/${idioma}/index.csr.html`;
+  if (!existsSync(base)) {
+    throw new Error(`postbuild: no existe ${base}. ¿Cambió el nombre de la página sin prerender en Angular?`);
+  }
+  for (const ruta of rutasCliente) {
+    mkdirSync(`${salida}/${idioma}/${ruta}`, { recursive: true });
+    copyFileSync(base, `${salida}/${idioma}/${ruta}/index.html`);
+    reglas.push(`/${idioma}/${ruta}/* /${idioma}/${ruta}/ 200`);
+  }
+}
+writeFileSync(`${salida}/_redirects`, reglas.join('\n') + '\n');
+
+console.log('postbuild: raíz, páginas de cliente y _redirects listos en', salida);

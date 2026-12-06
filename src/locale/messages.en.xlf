@@ -352,5 +352,467 @@
         <target>Back to the portfolio</target>
       </segment>
     </unit>
+    <unit id="carruselError">
+      <notes>
+        <note category="location">src/app/compartido/carrusel/carrusel.ts:25,27</note>
+      </notes>
+      <segment>
+        <source>No se pudo cargar esta fila. Intenta más tarde.</source>
+        <target>This row could not be loaded. Please try again later.</target>
+      </segment>
+    </unit>
+    <unit id="carruselVacio">
+      <notes>
+        <note category="location">src/app/compartido/carrusel/carrusel.ts:28,30</note>
+      </notes>
+      <segment>
+        <source>Por ahora no hay títulos en esta fila.</source>
+        <target>No titles in this row yet.</target>
+      </segment>
+    </unit>
+    <unit id="selloAlice">
+      <notes>
+        <note category="location">src/app/compartido/sello.ts:18</note>
+      </notes>
+      <segment>
+        <source>Datos curados por Alice</source>
+        <target>Data curated by Alice</target>
+      </segment>
+    </unit>
+    <unit id="selloAria">
+      <notes>
+        <note category="location">src/app/compartido/sello.ts:19</note>
+      </notes>
+      <segment>
+        <source>Arte curado por Aria</source>
+        <target>Art curated by Aria</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarTitulo">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:18,19</note>
+      </notes>
+      <segment>
+        <source>Buscar en el videoclub</source>
+        <target>Search the video store</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarEtiqueta">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:19,20</note>
+        <note category="location">src/app/terror/terror.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Buscar una película de terror</source>
+        <target>Search for a horror movie</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarEjemplo">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:22</note>
+      </notes>
+      <segment>
+        <source>Escribe un título: Halloween, Scream, Suspiria…</source>
+        <target>Type a title: Halloween, Scream, Suspiria…</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscando">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:27,29</note>
+        <note category="location">src/app/terror/pelicula/pelicula.html:3,5</note>
+      </notes>
+      <segment>
+        <source>Rebobinando…</source>
+        <target>Rewinding…</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarError">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:30,32</note>
+      </notes>
+      <segment>
+        <source>La búsqueda falló. Intenta de nuevo en un momento.</source>
+        <target>The search failed. Try again in a moment.</target>
+      </segment>
+    </unit>
+    <unit id="vhsResultados">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:34,35</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ resultados().length }}"/> películas de terror</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ resultados().length }}"/> horror movies</target>
+      </segment>
+    </unit>
+    <unit id="vhsSinResultados">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:41,44</note>
+      </notes>
+      <segment>
+        <source>No encontramos películas de terror con ese título. Prueba con el título original.</source>
+        <target>No horror movies found with that title. Try the original title.</target>
+      </segment>
+    </unit>
+    <unit id="vhsTituloBuscar">
+      <notes>
+        <note category="location">src/app/terror/buscar/buscar.ts:68</note>
+      </notes>
+      <segment>
+        <source>Buscar · VHS Videoclub</source>
+        <target>Search · VHS Videoclub</target>
+      </segment>
+    </unit>
+    <unit id="vhsHeroeTitulo">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>El videoclub de terror que nunca cierra</source>
+        <target>The horror video store that never closes</target>
+      </segment>
+    </unit>
+    <unit id="vhsHeroeBajada">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:21,22</note>
+      </notes>
+      <segment>
+        <source>Encuentra dónde ver cada película de terror en México, legalmente. Y si es de dominio público, ponla aquí mismo.</source>
+        <target>Find where to legally watch every horror movie in Mexico. And if it is in the public domain, play it right here.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFilaSlashers">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:46</note>
+      </notes>
+      <segment>
+        <source>Slashers de los 80</source>
+        <target>80s slashers</target>
+      </segment>
+    </unit>
+    <unit id="vhsNotaSlashers">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:47</note>
+      </notes>
+      <segment>
+        <source>Máscaras, cuchillos y campamentos: lo más visto de la década.</source>
+        <target>Masks, knives and summer camps: the most watched of the decade.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFilaGratis">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:51</note>
+      </notes>
+      <segment>
+        <source>Terror gratis y legal en México</source>
+        <target>Free and legal horror in Mexico</target>
+      </segment>
+    </unit>
+    <unit id="vhsNotaGratis">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:52</note>
+      </notes>
+      <segment>
+        <source>Gratis o con anuncios en plataformas oficiales (según JustWatch).</source>
+        <target>Free or with ads on official platforms (according to JustWatch).</target>
+      </segment>
+    </unit>
+    <unit id="vhsFilaDominio">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:56</note>
+      </notes>
+      <segment>
+        <source>Clásicos de dominio público</source>
+        <target>Public domain classics</target>
+      </segment>
+    </unit>
+    <unit id="vhsNotaDominio">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:57</note>
+      </notes>
+      <segment>
+        <source>Se reproducen aquí mismo, desde Internet Archive.</source>
+        <target>They play right here, from the Internet Archive.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFilaElm">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:61</note>
+      </notes>
+      <segment>
+        <source>Lo que vimos en VHS to the Edge</source>
+        <target>What we watched on VHS to the Edge</target>
+      </segment>
+    </unit>
+    <unit id="vhsNotaElm">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:62</note>
+      </notes>
+      <segment>
+        <source>La saga de Pesadilla en la calle del infierno, como en el podcast.</source>
+        <target>The A Nightmare on Elm Street saga, as on the podcast.</target>
+      </segment>
+    </unit>
+    <unit id="vhsTituloInicio">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:69</note>
+      </notes>
+      <segment>
+        <source>VHS Videoclub · Cine de terror y dónde verlo en México</source>
+        <target>VHS Videoclub · Horror movies and where to watch them in Mexico</target>
+      </segment>
+    </unit>
+    <unit id="vhsMetaInicio">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:72</note>
+      </notes>
+      <segment>
+        <source>Catálogo de cine de terror: slashers de los 80, terror gratis y legal en México y clásicos de dominio público que puedes ver aquí.</source>
+        <target>Horror movie catalog: 80s slashers, free and legal horror in Mexico, and public domain classics you can watch here.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFichaErrorTitulo">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:7,8</note>
+      </notes>
+      <segment>
+        <source>Esta cinta no está en el estante</source>
+        <target>This tape is not on the shelf</target>
+      </segment>
+    </unit>
+    <unit id="vhsFichaErrorTexto">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:8,9</note>
+      </notes>
+      <segment>
+        <source>No pudimos cargar la película. Puede que no exista o que TMDB no responda ahora.</source>
+        <target>We could not load the movie. It may not exist, or TMDB is not responding right now.</target>
+      </segment>
+    </unit>
+    <unit id="vhsVolver">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:9,12</note>
+        <note category="location">src/app/terror/pelicula/pelicula.html:94,96</note>
+      </notes>
+      <segment>
+        <source>Volver al videoclub</source>
+        <target>Back to the video store</target>
+      </segment>
+    </unit>
+    <unit id="vhsDireccion">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:32</note>
+      </notes>
+      <segment>
+        <source>Dirección</source>
+        <target>Directed by</target>
+      </segment>
+    </unit>
+    <unit id="vhsCalificacion">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:35</note>
+      </notes>
+      <segment>
+        <source>Calificación</source>
+        <target>Rating</target>
+      </segment>
+    </unit>
+    <unit id="vhsVotos">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:35</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ p.votos | number }}"/> votos</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ p.votos | number }}"/> votes</target>
+      </segment>
+    </unit>
+    <unit id="vhsGeneros">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:38</note>
+      </notes>
+      <segment>
+        <source>Géneros</source>
+        <target>Genres</target>
+      </segment>
+    </unit>
+    <unit id="vhsSinopsisIngles">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:42,44</note>
+      </notes>
+      <segment>
+        <source>Sinopsis disponible solo en inglés.</source>
+        <target>Synopsis available only in English.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFuncionTitulo">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:55,56</note>
+      </notes>
+      <segment>
+        <source>Función de medianoche · dominio público</source>
+        <target>Midnight show · public domain</target>
+      </segment>
+    </unit>
+    <unit id="vhsFuenteArchivo">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:59,60</note>
+      </notes>
+      <segment>
+        <source>Fuente:</source>
+        <target>Source:</target>
+      </segment>
+    </unit>
+    <unit id="vhsVerificando">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:63,65</note>
+      </notes>
+      <segment>
+        <source>Alice todavía está verificando la copia de Internet Archive. Muy pronto podrás verla aquí.</source>
+        <target>Alice is still verifying the Internet Archive copy. You will be able to watch it here very soon.</target>
+      </segment>
+    </unit>
+    <unit id="vhsDondeVerlo">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:69,70</note>
+      </notes>
+      <segment>
+        <source>Dónde verlo en México</source>
+        <target>Where to watch in Mexico</target>
+      </segment>
+    </unit>
+    <unit id="vhsVerOpciones">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:86,88</note>
+      </notes>
+      <segment>
+        <source>Ver enlaces a las plataformas</source>
+        <target>See links to the platforms</target>
+      </segment>
+    </unit>
+    <unit id="vhsSinPlataformas">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:89,91</note>
+      </notes>
+      <segment>
+        <source>Por ahora no aparece en plataformas de México.</source>
+        <target>Not available on platforms in Mexico right now.</target>
+      </segment>
+    </unit>
+    <unit id="vhsJustwatch">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:91,92</note>
+      </notes>
+      <segment>
+        <source>Datos de disponibilidad de <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc>, vía TMDB.</source>
+        <target>Availability data from <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc>, via TMDB.</target>
+      </segment>
+    </unit>
+    <unit id="vhsGratis">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.ts:52</note>
+      </notes>
+      <segment>
+        <source>Gratis o con anuncios</source>
+        <target>Free or with ads</target>
+      </segment>
+    </unit>
+    <unit id="vhsSuscripcion">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.ts:53</note>
+      </notes>
+      <segment>
+        <source>Con suscripción</source>
+        <target>Subscription</target>
+      </segment>
+    </unit>
+    <unit id="vhsRenta">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.ts:54</note>
+      </notes>
+      <segment>
+        <source>Renta</source>
+        <target>Rent</target>
+      </segment>
+    </unit>
+    <unit id="vhsCompra">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.ts:55</note>
+      </notes>
+      <segment>
+        <source>Compra</source>
+        <target>Buy</target>
+      </segment>
+    </unit>
+    <unit id="vhsTituloFicha">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.ts:61</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="titulo" disp="p.titulo"/><ph id="1" equiv="anio" disp="anio"/> · dónde verla en México · VHS Videoclub</source>
+        <target><ph id="0" equiv="titulo" disp="p.titulo"/><ph id="1" equiv="anio" disp="anio"/> · where to watch in Mexico · VHS Videoclub</target>
+      </segment>
+    </unit>
+    <unit id="vhsCargandoReproductor">
+      <notes>
+        <note category="location">src/app/terror/reproductor/reproductor.ts:20,24</note>
+      </notes>
+      <segment>
+        <source>Cargando el reproductor…</source>
+        <target>Loading the player…</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarPlaceholder">
+      <notes>
+        <note category="location">src/app/terror/terror.html:13</note>
+      </notes>
+      <segment>
+        <source>Buscar en el videoclub…</source>
+        <target>Search the video store…</target>
+      </segment>
+    </unit>
+    <unit id="vhsBuscarBoton">
+      <notes>
+        <note category="location">src/app/terror/terror.html:14,16</note>
+      </notes>
+      <segment>
+        <source>Buscar</source>
+        <target>Search</target>
+      </segment>
+    </unit>
+    <unit id="vhsRebobine">
+      <notes>
+        <note category="location">src/app/terror/terror.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Por favor, rebobine antes de devolver.</source>
+        <target>Please be kind, rewind.</target>
+      </segment>
+    </unit>
+    <unit id="vhsAtribucion">
+      <notes>
+        <note category="location">src/app/terror/terror.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Datos y pósters: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.themoviedb.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">TMDB</pc>. «Dónde verlo»: <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc>. Video de dominio público: <pc id="2" equivStart="START_LINK_2" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://archive.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">Internet Archive</pc>.</source>
+        <target>Data and posters: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.themoviedb.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">TMDB</pc>. “Where to watch”: <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://www.justwatch.com&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">JustWatch</pc>. Public domain video: <pc id="2" equivStart="START_LINK_2" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://archive.org&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">Internet Archive</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="vhsVerCaso">
+      <notes>
+        <note category="location">src/app/terror/terror.html:25</note>
+      </notes>
+      <segment>
+        <source>Cómo se hizo esta app</source>
+        <target>How this app was made</target>
+      </segment>
+    </unit>
+    <unit id="vhsCreditos">
+      <notes>
+        <note category="location">src/app/terror/terror.html:25,27</note>
+      </notes>
+      <segment>
+        <source>Créditos</source>
+        <target>Credits</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
