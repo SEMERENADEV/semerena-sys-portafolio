@@ -2,7 +2,8 @@
  * VHS Videoclub · intermediario de TMDB (Cloudflare Pages Function). SPEC-SYS-001 §5 y §6.
  *
  * Solo GET y solo estas rutas (no es un proxy abierto):
- *   /api/terror/lista/:clave?idioma=es|en   clave: slashers-80 | gratis-mx | dominio-publico | elm-street
+ *   /api/terror/lista/:clave?idioma=es|en   clave: slashers-80 | gratis-mx | dominio-publico | elm-street | youtube
+ *   /api/terror/spotlight?idioma=es|en       (estrenos, más votadas y mejor calificadas)
  *   /api/terror/buscar?q=texto&idioma=es|en
  *   /api/terror/pelicula/:id?idioma=es|en
  *
@@ -14,6 +15,13 @@
 interface Env {
   TMDB_TOKEN?: string;
   TMDB_API_KEY?: string;
+  /** Llave de YouTube Data API v3 (Secret en Cloudflare). */
+  YOUTUBE_API_KEY?: string;
+  /** KV opcional para guardar el catálogo de YouTube 24 h (binding «VHS_CACHE»). */
+  VHS_CACHE?: {
+    get(clave: string, tipo: 'json'): Promise<unknown>;
+    put(clave: string, valor: string, opciones?: { expirationTtl?: number }): Promise<void>;
+  };
 }
 interface Contexto {
   request: Request;
@@ -57,12 +65,200 @@ const PODCAST: Record<number, { episodio: string; youtube?: string; spotify?: st
 const normalizar = (t: string) =>
   t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-function youtubeOficial(tituloOriginal: string, anioPeli: number | null) {
+/** Busca la película en la lista manual y en el catálogo automático de los canales oficiales. */
+async function youtubeOficial(env: Env, id: number, tituloOriginal: string, anioPeli: number | null) {
   const t = normalizar(tituloOriginal);
-  const v = YOUTUBE_OFICIAL.find(
+  const manual = YOUTUBE_OFICIAL.find(
     (y) => anioPeli !== null && Math.abs(y.anio - anioPeli) <= 1 && y.titulos.some((k) => t === k || t.startsWith(k + ' ')),
   );
+  if (manual) return { video: manual.video, canal: manual.canal, enlace: `https://www.youtube.com/watch?v=${manual.video}` };
+  const cat = await leerCatalogo(env);
+  const v = cat?.videos.find((x) => x.tmdb === id);
   return v ? { video: v.video, canal: v.canal, enlace: `https://www.youtube.com/watch?v=${v.video}` } : null;
+}
+
+// ---------- YouTube: catálogo de canales oficiales (INVEST-SYS-002) ----------
+
+/** Canales OFICIALES revisados (distribuidoras verificadas). Para sumar uno, agrega su ID «UC…». */
+const CANALES_YT: { id: string; nombre: string }[] = [
+  { id: 'UC8IHAQMuiJdY6ALuhG7iU8Q', nombre: 'FilmRise Movies' },
+  { id: 'UCVFYikepF-avelvuIaQ_lHA', nombre: 'Popcornflix' },
+  { id: 'UCkL074VkFaNIJuhRa7TUEEQ', nombre: 'Midnight Pulp' },
+  { id: 'UCpHaAKu74UHvcYCi2g_PvBQ', nombre: 'Shout! TV' },
+];
+// Cloudflare permite 50 peticiones por visita: ~30 páginas de subidas en total + hasta 12 de detalles.
+const PAGINAS_POR_CANAL = Math.max(4, Math.floor(30 / CANALES_YT.length)); // 50 videos por página
+const MAX_CANDIDATOS = 600;
+const HORAS_CATALOGO = 24; // las políticas de YouTube piden refrescar antes de 30 días
+const CLAVE_KV = 'yt-catalogo-v1';
+
+interface VideoYt {
+  video: string;
+  canal: string;
+  titulo: string; // título limpio, sin «Full Movie»
+  anio: number | null;
+  minutos: number;
+  publicado: string;
+  /** undefined = aún sin emparejar · null = no es terror o no se encontró en TMDB */
+  tmdb?: number | null;
+  poster?: string | null;
+  titulos?: { es: string; en: string };
+  calificacion?: number | null;
+}
+interface CatalogoYt {
+  generado: number;
+  videos: VideoYt[];
+}
+
+let catalogoMemoria: CatalogoYt | null = null;
+
+async function yt<T>(env: Env, ruta: string, params: Params): Promise<T> {
+  const url = new URL(`https://www.googleapis.com/youtube/v3/${ruta}`);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+  url.searchParams.set('key', env.YOUTUBE_API_KEY ?? '');
+  const r = await fetch(url);
+  if (!r.ok) throw new ErrorApi(502, `YouTube respondió ${r.status}.`);
+  return (await r.json()) as T;
+}
+
+/** «PT1H32M10S» → 92 */
+const minutosIso = (d: string) => {
+  const m = /PT(?:(\d+)H)?(?:(\d+)M)?/.exec(d);
+  return m ? Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0) : 0;
+};
+
+/** «Maniac Cop III: Badge of Silence | Serial Killer | Full Movie» → «Maniac Cop III: Badge of Silence» */
+const limpiarTitulo = (t: string) =>
+  t.split(/[|([]| - /)[0].replace(/full movie|pel[ií]cula completa/gi, '').replace(/\s+/g, ' ').trim();
+
+const anioDeTitulo = (t: string) => {
+  const m = /\b(19[2-9]\d|20[0-2]\d)\b/.exec(t);
+  return m ? Number(m[1]) : null;
+};
+
+async function leerCatalogo(env: Env): Promise<CatalogoYt | null> {
+  if (catalogoMemoria) return catalogoMemoria;
+  const guardado = (await env.VHS_CACHE?.get(CLAVE_KV, 'json').catch(() => null)) as CatalogoYt | null;
+  if (guardado) catalogoMemoria = guardado;
+  return guardado ?? null;
+}
+
+async function guardarCatalogo(env: Env, cat: CatalogoYt) {
+  catalogoMemoria = cat;
+  await env.VHS_CACHE?.put(CLAVE_KV, JSON.stringify(cat), { expirationTtl: 25 * 86400 }).catch(() => {});
+}
+
+/** Lee las subidas de cada canal y se queda con películas completas (≥ 60 min), incrustables y no bloqueadas en México. */
+async function construirCatalogo(env: Env, previo: CatalogoYt | null): Promise<CatalogoYt> {
+  const anteriores = new Map((previo?.videos ?? []).map((v) => [v.video, v]));
+  const candidatos: { video: string; canal: string; titulo: string; publicado: string }[] = [];
+  for (const canal of CANALES_YT) {
+    let pagina: string | undefined;
+    for (let n = 0; n < PAGINAS_POR_CANAL; n++) {
+      const r = await yt<{ nextPageToken?: string; items: { snippet: { title: string; publishedAt: string; resourceId: { videoId: string } } }[] }>(
+        env,
+        'playlistItems',
+        { part: 'snippet', playlistId: 'UU' + canal.id.slice(2), maxResults: 50, ...(pagina ? { pageToken: pagina } : {}) },
+      );
+      for (const it of r.items) {
+        if (/full movie|pel[ií]cula completa/i.test(it.snippet.title)) {
+          candidatos.push({ video: it.snippet.resourceId.videoId, canal: canal.nombre, titulo: it.snippet.title, publicado: it.snippet.publishedAt });
+        }
+      }
+      pagina = r.nextPageToken;
+      if (!pagina) break;
+    }
+  }
+  candidatos.sort((a, b) => (a.publicado < b.publicado ? 1 : -1));
+  candidatos.length = Math.min(candidatos.length, MAX_CANDIDATOS);
+  const videos: VideoYt[] = [];
+  for (let i = 0; i < candidatos.length; i += 50) {
+    const lote = candidatos.slice(i, i + 50);
+    const r = await yt<{ items: { id: string; contentDetails: { duration: string; regionRestriction?: { allowed?: string[]; blocked?: string[] } }; status: { embeddable: boolean; privacyStatus: string } }[] }>(
+      env,
+      'videos',
+      { part: 'contentDetails,status', id: lote.map((c) => c.video).join(',') },
+    );
+    for (const it of r.items) {
+      const c = lote.find((x) => x.video === it.id)!;
+      const rr = it.contentDetails.regionRestriction;
+      const bloqueado = rr?.blocked?.includes('MX') || (rr?.allowed && !rr.allowed.includes('MX'));
+      const minutos = minutosIso(it.contentDetails.duration);
+      if (!it.status.embeddable || it.status.privacyStatus !== 'public' || bloqueado || minutos < 60) continue;
+      const previoV = anteriores.get(it.id);
+      videos.push({
+        video: it.id,
+        canal: c.canal,
+        titulo: limpiarTitulo(c.titulo),
+        anio: anioDeTitulo(c.titulo),
+        minutos,
+        publicado: c.publicado,
+        ...(previoV && previoV.tmdb !== undefined
+          ? { tmdb: previoV.tmdb, poster: previoV.poster, titulos: previoV.titulos, calificacion: previoV.calificacion }
+          : {}),
+      });
+    }
+  }
+  return { generado: Date.now(), videos };
+}
+
+/** Empareja con TMDB unos cuantos videos pendientes por visita (límite de peticiones de Cloudflare). */
+async function emparejar(env: Env, cat: CatalogoYt, maximo: number) {
+  let hechos = 0;
+  for (const v of cat.videos) {
+    if (v.tmdb !== undefined) continue;
+    if (hechos++ >= maximo) break;
+    try {
+      const r = await tmdb<{ results: PeliculaTmdb[] }>(env, '/search/movie', {
+        query: v.titulo,
+        language: 'es-MX',
+        include_adult: false,
+        ...(v.anio ? { year: v.anio } : {}),
+      });
+      const p = r.results.find((x) => x.genre_ids?.includes(TERROR) && (!v.anio || Math.abs((anio(x.release_date) ?? 0) - v.anio) <= 1));
+      if (!p) {
+        v.tmdb = null;
+        continue;
+      }
+      const en = await tmdb<PeliculaTmdb>(env, `/movie/${p.id}`, { language: 'en-US' });
+      v.tmdb = p.id;
+      v.poster = imagen(p.poster_path, 'w342');
+      v.titulos = { es: p.title, en: en.title };
+      v.calificacion = p.vote_count ? Math.round((p.vote_average ?? 0) * 10) / 10 : null;
+      v.anio = v.anio ?? anio(p.release_date);
+    } catch {
+      hechos--; // TMDB falló: se reintenta en otra visita
+      break;
+    }
+  }
+  return hechos > 0;
+}
+
+/** Fila «Gratis en YouTube · canales oficiales». */
+async function listaYoutube(env: Env, idioma: string) {
+  if (!env.YOUTUBE_API_KEY) throw new ErrorApi(500, 'Falta configurar la llave de YouTube en Cloudflare.');
+  let cat = await leerCatalogo(env);
+  let cambio = false;
+  if (!cat || Date.now() - cat.generado > HORAS_CATALOGO * 3600000) {
+    cat = await construirCatalogo(env, cat);
+    cambio = true;
+    if (await emparejar(env, cat, 2)) cambio = true;
+  } else if (await emparejar(env, cat, 20)) {
+    cambio = true;
+  }
+  if (cambio) await guardarCatalogo(env, cat);
+  const lang = idioma === 'en-US' ? 'en' : 'es';
+  return cat.videos
+    .filter((v) => v.tmdb)
+    .sort((a, b) => (a.publicado < b.publicado ? 1 : -1))
+    .slice(0, 30)
+    .map((v) => ({
+      id: v.tmdb as number,
+      titulo: v.titulos?.[lang] ?? v.titulo,
+      anio: v.anio,
+      poster: v.poster ?? null,
+      calificacion: v.calificacion ?? null,
+    }));
 }
 
 class ErrorApi extends Error {
@@ -151,6 +347,8 @@ async function lista(env: Env, clave: string, idioma: string) {
       });
       return r.results.map(tarjeta);
     }
+    case 'youtube':
+      return listaYoutube(env, idioma);
     case 'dominio-publico': {
       const pelis = await Promise.all(
         DOMINIO_PUBLICO.map((d) => tmdb<PeliculaTmdb>(env, `/movie/${d.tmdb}`, { language: idioma })),
@@ -167,6 +365,78 @@ async function lista(env: Env, clave: string, idioma: string) {
     default:
       throw new ErrorApi(404, 'Lista desconocida.');
   }
+}
+
+// ---------- Spotlight (portada tipo billboard) ----------
+
+type GrupoSpot = 'estreno' | 'top' | 'mejor';
+
+const isoDia = (d: Date) => d.toISOString().slice(0, 10);
+
+/** Estrenos, más votadas y mejor calificadas de terror: 2 de cada grupo, con dónde verla en México. */
+async function spotlight(env: Env, idioma: string) {
+  const hoy = new Date();
+  const hace90 = new Date(hoy.getTime() - 90 * 86400000);
+  const base = { language: idioma, with_genres: TERROR, include_adult: false };
+  const [estrenos, top, mejor] = await Promise.all([
+    tmdb<{ results: PeliculaTmdb[] }>(env, '/discover/movie', {
+      ...base,
+      region: 'MX',
+      'primary_release_date.gte': isoDia(hace90),
+      'primary_release_date.lte': isoDia(hoy),
+      'vote_count.gte': 20,
+      sort_by: 'popularity.desc',
+    }),
+    tmdb<{ results: PeliculaTmdb[] }>(env, '/discover/movie', { ...base, sort_by: 'vote_count.desc' }),
+    tmdb<{ results: PeliculaTmdb[] }>(env, '/discover/movie', { ...base, sort_by: 'vote_average.desc', 'vote_count.gte': 1000 }),
+  ]);
+
+  const vistos = new Set<number>();
+  const elegir = (lista: PeliculaTmdb[], grupo: GrupoSpot) =>
+    lista
+      .filter((p) => p.backdrop_path && p.poster_path && !vistos.has(p.id))
+      .slice(0, 2)
+      .map((p, k) => {
+        vistos.add(p.id);
+        return { p, grupo, rango: k + 1 };
+      });
+  const elegidas = [...elegir(estrenos.results, 'estreno'), ...elegir(top.results, 'top'), ...elegir(mejor.results, 'mejor')];
+
+  return Promise.all(
+    elegidas.map(async ({ p, grupo, rango }) => {
+      let dondeVer: string | null = null;
+      let gratis = false;
+      const ytOf = await youtubeOficial(env, p.id, p.original_title, anio(p.release_date));
+      if (ytOf) {
+        dondeVer = 'YouTube';
+        gratis = true;
+      } else {
+        try {
+          const prov = await tmdb<{ results?: Record<string, { flatrate?: Proveedor[]; free?: Proveedor[]; ads?: Proveedor[]; rent?: Proveedor[] }> }>(
+            env,
+            `/movie/${p.id}/watch/providers`,
+          );
+          const mx = prov.results?.['MX'];
+          const libre = mx?.free?.[0] ?? mx?.ads?.[0];
+          const primero = libre ?? mx?.flatrate?.[0] ?? mx?.rent?.[0];
+          dondeVer = primero?.provider_name ?? null;
+          gratis = !!libre;
+        } catch {
+          /* sin datos de plataformas: la ficha lo explica */
+        }
+      }
+      return {
+        ...tarjeta(p),
+        fondo: imagen(p.backdrop_path, 'w1280'),
+        sinopsis: p.overview ?? '',
+        fecha: p.release_date ?? null,
+        grupo,
+        rango,
+        dondeVer,
+        gratis,
+      };
+    }),
+  );
 }
 
 // ---------- búsqueda ----------
@@ -264,7 +534,7 @@ async function pelicula(env: Env, id: number, idioma: string) {
           compra: proveedores(mx.buy),
         }
       : null,
-    youtubeOficial: youtubeOficial(p.original_title, anio(p.release_date)),
+    youtubeOficial: await youtubeOficial(env, id, p.original_title, anio(p.release_date)),
     podcast: PODCAST[id] ?? null,
     recomendaciones: (p.recommendations?.results ?? [])
       .filter((r) => r.genre_ids?.includes(TERROR))
@@ -302,7 +572,10 @@ export const onRequestGet = async (ctx: Contexto): Promise<Response> => {
   try {
     let datos: unknown;
     let segundos = 3600;
-    if (ruta[0] === 'lista' && ruta.length === 2) {
+    if (ruta[0] === 'spotlight' && ruta.length === 1) {
+      datos = await spotlight(ctx.env, idioma);
+      segundos = 21600; // 6 h
+    } else if (ruta[0] === 'lista' && ruta.length === 2) {
       datos = await lista(ctx.env, ruta[1], idioma);
       segundos = 21600; // 6 h
     } else if (ruta[0] === 'buscar' && ruta.length === 1) {

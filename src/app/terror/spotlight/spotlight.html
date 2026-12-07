@@ -1,0 +1,66 @@
+@if (pelis() === null) {
+  <div class="spot cargando" aria-hidden="true"><div class="osd contenedor mono"><span class="rec">REC</span><span>SP 00:00:00</span></div></div>
+} @else if (actual(); as p) {
+  <section class="spot" aria-roledescription="carrusel" aria-label="Spotlight: estrenos y mejor valoradas" i18n-aria-label="@@spotAria" (keydown)="tecla($event)">
+    <div class="escena">
+      @if (p.fondo) {
+        <img [src]="p.fondo" alt="" width="1280" height="720" />
+      }
+    </div>
+    <div class="sombra"></div>
+    <div class="barrido"></div>
+    @for (c of [cambio()]; track c) {
+      <div class="tracking" aria-hidden="true"></div>
+    }
+
+    <div class="osd contenedor mono" aria-hidden="true">
+      <span class="rec">REC · {{ canal() }}</span>
+      <span>{{ tc() }}</span>
+    </div>
+
+    <div class="contenedor capa">
+      <div class="texto" aria-live="polite">
+        @let e = etiqueta(p);
+        <span class="tag mono" [class.top]="p.grupo !== 'estreno'"><b>{{ e.fuerte }}</b> · {{ e.resto }}</span>
+        <h2 class="titulo">{{ p.titulo }}</h2>
+        <p class="meta">
+          @if (p.anio) { <span>{{ p.anio }}</span> }
+          @if (p.calificacion) { <span>★ {{ p.calificacion | number: '1.1-1' }}</span> }
+          @if (p.dondeVer) {
+            <span class="ok">▶ {{ p.gratis ? gratisEn + ' ' + p.dondeVer : p.dondeVer }}</span>
+          }
+        </p>
+        @if (p.sinopsis) {
+          <p class="sinopsis">{{ p.sinopsis }}</p>
+        }
+        <div class="botones">
+          <a class="btn ver" [routerLink]="['/terror/pelicula', p.id]" i18n="@@spotVerFicha">▶ Ver ficha</a>
+          <a class="btn alt" [routerLink]="['/terror/pelicula', p.id]" fragment="donde" i18n="@@spotDondeVerla">Dónde verla</a>
+        </div>
+      </div>
+
+      <div class="pie">
+        <div class="portadas" role="tablist" aria-label="Películas del Spotlight" i18n-aria-label="@@spotPortadas">
+          @for (x of pelis(); track x.id; let k = $index) {
+            <button type="button" class="portada" role="tab" [class.on]="k === i()" [class.auto]="k === i() && auto()"
+              [attr.aria-selected]="k === i()" [attr.aria-label]="x.titulo" (click)="elegir(k)">
+              @if (x.poster) {
+                <img [src]="x.poster" alt="" width="342" height="513" loading="lazy" />
+              }
+              <span class="rk mono">{{ x.grupo === 'estreno' ? 'NEW' : 'TOP' }}</span>
+              @for (c of [k === i() ? cambio() : -1]; track c) {
+                <span class="barra"></span>
+              }
+            </button>
+          }
+        </div>
+        <div class="deck mono">
+          <button type="button" (click)="ir(-1)" aria-label="Anterior" i18n-aria-label="@@spotAnterior">◀◀</button>
+          <output>{{ (i() + 1).toString().padStart(2, '0') }} / {{ pelis()!.length.toString().padStart(2, '0') }}</output>
+          <button type="button" (click)="alternar()" [attr.aria-label]="textoPausa()">{{ auto() ? '❚❚' : '▶' }}</button>
+          <button type="button" (click)="ir(1)" aria-label="Siguiente" i18n-aria-label="@@spotSiguiente">▶▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+}

@@ -1012,5 +1012,195 @@
         <target>Tape not found · VHS Videoclub</target>
       </segment>
     </unit>
+    <unit id="spotAria">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:4</note>
+      </notes>
+      <segment>
+        <source>Spotlight: estrenos y mejor valoradas</source>
+        <target>Spotlight: new releases and top rated</target>
+      </segment>
+    </unit>
+    <unit id="spotGratisEn">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:30</note>
+      </notes>
+      <segment>
+        <source>Gratis en</source>
+        <target>Free on</target>
+      </segment>
+    </unit>
+    <unit id="spotVerFicha">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:37,38</note>
+      </notes>
+      <segment>
+        <source>▶ Ver ficha</source>
+        <target>▶ See details</target>
+      </segment>
+    </unit>
+    <unit id="spotDondeVerla">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:38,40</note>
+      </notes>
+      <segment>
+        <source>Dónde verla</source>
+        <target>Where to watch</target>
+      </segment>
+    </unit>
+    <unit id="spotPortadas">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:43</note>
+      </notes>
+      <segment>
+        <source>Películas del Spotlight</source>
+        <target>Spotlight movies</target>
+      </segment>
+    </unit>
+    <unit id="spotAnterior">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:58</note>
+      </notes>
+      <segment>
+        <source>Anterior</source>
+        <target>Previous</target>
+      </segment>
+    </unit>
+    <unit id="spotSiguiente">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.html:61</note>
+      </notes>
+      <segment>
+        <source>Siguiente</source>
+        <target>Next</target>
+      </segment>
+    </unit>
+    <unit id="spotPausar">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:38</note>
+      </notes>
+      <segment>
+        <source>Pausar</source>
+        <target>Pause</target>
+      </segment>
+    </unit>
+    <unit id="spotReproducir">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:38</note>
+      </notes>
+      <segment>
+        <source>Reproducir</source>
+        <target>Play</target>
+      </segment>
+    </unit>
+    <unit id="spotCanalEstrenos">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:45</note>
+      </notes>
+      <segment>
+        <source>CH 01 · ESTRENOS</source>
+        <target>CH 01 · NEW RELEASES</target>
+      </segment>
+    </unit>
+    <unit id="spotCanalTop">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:46</note>
+      </notes>
+      <segment>
+        <source>CH 02 · TOP 10 MÉXICO</source>
+        <target>CH 02 · TOP 10 MEXICO</target>
+      </segment>
+    </unit>
+    <unit id="spotCanalMejor">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:47</note>
+      </notes>
+      <segment>
+        <source>CH 03 · MEJOR CALIFICADAS</source>
+        <target>CH 03 · TOP RATED</target>
+      </segment>
+    </unit>
+    <unit id="spotEstreno">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:74</note>
+      </notes>
+      <segment>
+        <source>ESTRENO</source>
+        <target>NEW</target>
+      </segment>
+    </unit>
+    <unit id="spotMasVotada">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:75</note>
+      </notes>
+      <segment>
+        <source>#<ph id="0" equiv="rango" disp="p.rango"/> MÁS VOTADA</source>
+        <target>#<ph id="0" equiv="rango" disp="p.rango"/> MOST VOTED</target>
+      </segment>
+    </unit>
+    <unit id="spotMejor">
+      <notes>
+        <note category="location">src/app/terror/spotlight/spotlight.ts:76</note>
+      </notes>
+      <segment>
+        <source>MEJOR CALIFICADA</source>
+        <target>TOP RATED</target>
+      </segment>
+    </unit>
+    <unit id="piePrivacidad">
+      <notes>
+        <note category="location">src/app/app.html:29,31</note>
+        <note category="location">src/app/terror/terror.html:26,29</note>
+      </notes>
+      <segment>
+        <source>Privacidad</source>
+        <target>Privacy</target>
+      </segment>
+    </unit>
+    <unit id="vhsFilaYoutube">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:59</note>
+      </notes>
+      <segment>
+        <source>Gratis en YouTube · canales oficiales</source>
+        <target>Free on YouTube · official channels</target>
+      </segment>
+    </unit>
+    <unit id="vhsNotaYoutube">
+      <notes>
+        <note category="location">src/app/terror/inicio/inicio.ts:60</note>
+      </notes>
+      <segment>
+        <source>Películas completas, gratis y legales, de canales oficiales como FilmRise, Popcornflix, Midnight Pulp y Shout! TV. Se ven aquí mismo.</source>
+        <target>Full movies, free and legal, from official channels like FilmRise, Popcornflix, Midnight Pulp and Shout! TV. Watch them right here.</target>
+      </segment>
+    </unit>
+    <unit id="vhsFuncionYoutube">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:126,127</note>
+      </notes>
+      <segment>
+        <source>Película completa, gratis y legal, del canal oficial de <ph id="0" equiv="INTERPOLATION" disp="{{ yt.canal }}"/> en YouTube.</source>
+        <target>Full movie, free and legal, from the official <ph id="0" equiv="INTERPOLATION" disp="{{ yt.canal }}"/> channel on YouTube.</target>
+      </segment>
+    </unit>
+    <unit id="vhsVerEnYoutube">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:130,131</note>
+      </notes>
+      <segment>
+        <source>Verla en YouTube</source>
+        <target>Watch it on YouTube</target>
+      </segment>
+    </unit>
+    <unit id="ytReproducir">
+      <notes>
+        <note category="location">src/app/terror/youtube/youtube.ts:45</note>
+      </notes>
+      <segment>
+        <source>Reproducir</source>
+        <target>Play</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { FICHAS_PRERENDER } from './datos/fichas-prerender';
 import { Tarjeta } from '../compartido/modelos';
 
-export type ClaveLista = 'slashers-80' | 'gratis-mx' | 'dominio-publico' | 'elm-street';
+export type ClaveLista = 'slashers-80' | 'gratis-mx' | 'youtube' | 'dominio-publico' | 'elm-street';
 
 export interface Proveedor {
   nombre: string;
@@ -36,6 +36,17 @@ export interface Pelicula extends Tarjeta {
   recomendaciones?: Tarjeta[];
 }
 
+/** Una película del Spotlight (portada tipo billboard). */
+export interface PeliculaSpot extends Tarjeta {
+  fondo: string | null;
+  sinopsis: string;
+  fecha: string | null;
+  grupo: 'estreno' | 'top' | 'mejor';
+  rango: number;
+  dondeVer: string | null;
+  gratis: boolean;
+}
+
 /** Cliente de la Pages Function /api/terror/* (la llave de TMDB nunca llega al navegador). */
 @Injectable({ providedIn: 'root' })
 export class TerrorApi {
@@ -47,6 +58,10 @@ export class TerrorApi {
 
   lista(clave: ClaveLista) {
     return this.http.get<Tarjeta[]>(`/api/terror/lista/${clave}`, { params: { idioma: this.idioma } });
+  }
+
+  spotlight() {
+    return this.http.get<PeliculaSpot[]>('/api/terror/spotlight', { params: { idioma: this.idioma } });
   }
 
   buscar(q: string) {

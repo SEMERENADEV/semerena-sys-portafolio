@@ -3,7 +3,8 @@ import { EstadoLista } from '../../compartido/modelos';
 import { Carrusel } from '../../compartido/carrusel/carrusel';
 import { Sello } from '../../compartido/sello';
 import { Seo } from '../../compartido/seo';
-import { ClaveLista, TerrorApi } from '../terror-api';
+import { ClaveLista, PeliculaSpot, TerrorApi } from '../terror-api';
+import { Spotlight } from '../spotlight/spotlight';
 
 interface Fila {
   clave: ClaveLista;
@@ -13,8 +14,10 @@ interface Fila {
 
 @Component({
   selector: 'app-terror-inicio',
-  imports: [Carrusel, Sello],
+  imports: [Carrusel, Sello, Spotlight],
   template: `
+    <app-spotlight [pelis]="spot()" />
+
     <section class="contenedor heroe">
       <p class="mono cinta">▶ PLAY · SP · 00:00:00</p>
       <h1 i18n="@@vhsHeroeTitulo">El videoclub de terror que nunca cierra</h1>
@@ -29,9 +32,9 @@ interface Fila {
     </div>
   `,
   styles: `
-    .heroe { padding: 3.5rem 0 1rem; }
+    .heroe { padding: 2rem 0 .5rem; }
     .cinta { margin: 0; color: var(--vhs-ambar); letter-spacing: .08em; }
-    h1 { font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: .95; margin: .5rem 0 1rem; text-transform: uppercase; letter-spacing: .02em;
+    h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: .95; margin: .5rem 0 1rem; text-transform: uppercase; letter-spacing: .02em;
       text-shadow: 3px 3px 0 var(--vhs-carmesi), 4px 4px 0 var(--vhs-ambar); }
     .bajada { max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
     .sellos { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -52,6 +55,11 @@ export class Inicio {
       nota: $localize`:@@vhsNotaGratis:Gratis o con anuncios en plataformas oficiales (según JustWatch).`,
     },
     {
+      clave: 'youtube',
+      titulo: $localize`:@@vhsFilaYoutube:Gratis en YouTube · canales oficiales`,
+      nota: $localize`:@@vhsNotaYoutube:Películas completas, gratis y legales, de canales oficiales como FilmRise, Popcornflix, Midnight Pulp y Shout! TV. Se ven aquí mismo.`,
+    },
+    {
       clave: 'dominio-publico',
       titulo: $localize`:@@vhsFilaDominio:Clásicos de dominio público`,
       nota: $localize`:@@vhsNotaDominio:Se reproducen aquí mismo, desde Internet Archive.`,
@@ -62,6 +70,9 @@ export class Inicio {
       nota: $localize`:@@vhsNotaElm:La saga de Pesadilla en la calle del infierno, como en el podcast.`,
     },
   ];
+
+  /** null = cargando · [] = sin datos (el Spotlight no se muestra). */
+  protected readonly spot = signal<PeliculaSpot[] | null>(null);
 
   protected readonly datos = signal<Partial<Record<ClaveLista, EstadoLista>>>({});
 
@@ -87,6 +98,7 @@ export class Inicio {
     });
     // Los datos se piden solo en el navegador: el HTML prerenderizado sale con esqueletos.
     afterNextRender(() => {
+      this.api.spotlight().subscribe({ next: (p) => this.spot.set(p), error: () => this.spot.set([]) });
       for (const f of this.filas) {
         this.api.lista(f.clave).subscribe({
           next: (t) => this.datos.update((d) => ({ ...d, [f.clave]: t })),

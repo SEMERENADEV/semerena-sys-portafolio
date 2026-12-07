@@ -74,9 +74,9 @@
     </header>
 
     <div class="contenedor">
-      <div class="dos" [class.una]="!p.dominioPublico">
+      <div class="dos" [class.una]="!p.dominioPublico && !p.youtubeOficial">
         <!-- 4 · Tarjeta de renta: dónde verla en México -->
-        <section class="bloque">
+        <section class="bloque" id="donde">
           <h2 i18n="@@vhsDondeVerlaMx">Dónde verla en México</h2>
           <p class="sub" i18n="@@vhsTarjetaSub">La tarjeta de renta del videoclub: gratis primero.</p>
           <div class="tarjeta">
@@ -89,8 +89,10 @@
                   <span class="logo-p letra" aria-hidden="true">{{ r.nombre.slice(0, 1) }}</span>
                 }
                 <div class="nombre">
-                  @if (r.enlace) {
-                    <a [href]="r.enlace" [attr.rel]="r.enlace.startsWith('http') ? 'noopener' : null" [attr.target]="r.enlace.startsWith('http') ? '_blank' : null">{{ r.nombre }}</a>
+                  @if (r.enlace?.startsWith('#')) {
+                    <a [routerLink]="[]" [fragment]="r.enlace!.slice(1)">{{ r.nombre }}</a>
+                  } @else if (r.enlace) {
+                    <a [href]="r.enlace" rel="noopener" target="_blank">{{ r.nombre }}</a>
                   } @else {
                     <strong>{{ r.nombre }}</strong>
                   }
@@ -108,23 +110,32 @@
           }
         </section>
 
-        <!-- 5 · Función de medianoche (solo dominio público verificado) -->
-        @if (p.dominioPublico) {
+        <!-- 5 · Función de medianoche (dominio público verificado o canal oficial de YouTube) -->
+        @if (p.dominioPublico || p.youtubeOficial) {
           <section class="bloque" id="funcion">
             <h2 i18n="@@vhsFuncionMedianoche">Función de medianoche</h2>
-            <p class="sub" i18n="@@vhsFuncionSub">Película de dominio público: se ve aquí mismo.</p>
-            <div class="tele">
-              @if (p.dominioPublico.video) {
-                <app-reproductor [src]="p.dominioPublico.video" [poster]="p.fondo" [titulo]="p.titulo" />
-              } @else {
+            @if (p.dominioPublico?.video) {
+              <p class="sub" i18n="@@vhsFuncionSub">Película de dominio público: se ve aquí mismo.</p>
+              <div class="tele">
+                <app-reproductor [src]="p.dominioPublico!.video!" [poster]="p.fondo" [titulo]="p.titulo" />
+              </div>
+              @if (p.dominioPublico?.pagina; as pagina) {
+                <p class="sub"><span i18n="@@vhsFuenteArchivo">Fuente:</span> <a [href]="pagina" rel="noopener">Internet Archive</a></p>
+              }
+            } @else if (p.youtubeOficial; as yt) {
+              <p class="sub" i18n="@@vhsFuncionYoutube">Película completa, gratis y legal, del canal oficial de {{ yt.canal }} en YouTube.</p>
+              <div class="tele ancha">
+                <app-youtube [video]="yt.video" [titulo]="p.titulo" />
+              </div>
+              <p class="sub"><a [href]="yt.enlace" rel="noopener" target="_blank" i18n="@@vhsVerEnYoutube">Verla en YouTube</a></p>
+            } @else {
+              <p class="sub" i18n="@@vhsFuncionSub">Película de dominio público: se ve aquí mismo.</p>
+              <div class="tele">
                 <div class="sin-senal mono">
                   <span>▶ PLAY · SP 00:00:00</span>
                   <p i18n="@@vhsVerificando">Alice todavía está verificando la copia de Internet Archive. Muy pronto podrás verla aquí.</p>
                 </div>
-              }
-            </div>
-            @if (p.dominioPublico.pagina) {
-              <p class="sub"><span i18n="@@vhsFuenteArchivo">Fuente:</span> <a [href]="p.dominioPublico.pagina" rel="noopener">Internet Archive</a></p>
+              </div>
             }
           </section>
         }

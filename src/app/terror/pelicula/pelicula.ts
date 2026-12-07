@@ -7,6 +7,7 @@ import { Seo } from '../../compartido/seo';
 import { Sello } from '../../compartido/sello';
 import { Pelicula as PeliculaDatos, Proveedor, TerrorApi } from '../terror-api';
 import { Reproductor } from '../reproductor/reproductor';
+import { Youtube } from '../youtube/youtube';
 
 type Vista = { estado: 'cargando' } | { estado: 'error'; noExiste: boolean } | { estado: 'lista'; p: PeliculaDatos };
 
@@ -27,7 +28,7 @@ const COLORES_LOMO = ['#9E2A2B', '#431E3D', '#162F24', '#7A4A12', '#2A2A31'];
  */
 @Component({
   selector: 'app-terror-pelicula',
-  imports: [RouterLink, DecimalPipe, Sello, Reproductor],
+  imports: [RouterLink, DecimalPipe, Sello, Reproductor, Youtube],
   templateUrl: './pelicula.html',
   styleUrl: './pelicula.scss',
 })
@@ -88,7 +89,7 @@ export class Pelicula {
       filas.push({ nombre: $localize`:@@vhsAquiMismo:Aquí mismo`, detalle: $localize`:@@vhsCopiaVerificada:Copia verificada de Internet Archive`, logo: null, sello: 'gratis', enlace: '#funcion' });
     }
     if (p.youtubeOficial) {
-      filas.push({ nombre: 'YouTube', detalle: $localize`:@@vhsCanalOficial:Película completa · ${p.youtubeOficial.canal}:canal: (canal oficial)`, logo: null, sello: 'gratis', enlace: p.youtubeOficial.enlace });
+      filas.push({ nombre: 'YouTube', detalle: $localize`:@@vhsCanalOficial:Película completa · ${p.youtubeOficial.canal}:canal: (canal oficial)`, logo: null, sello: 'gratis', enlace: '#funcion' });
     }
     const d = p.dondeVerlo;
     if (d) {

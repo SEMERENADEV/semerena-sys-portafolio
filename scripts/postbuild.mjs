@@ -73,7 +73,7 @@ for (const idioma of idiomas) {
 
 // ---------- 4) sitemap.xml y robots.txt ----------
 // Rutas indexables (sin idioma, con barra final). Las de «En construcción» y la búsqueda no entran.
-const rutas = ['/', '/creditos/', '/terror/'];
+const rutas = ['/', '/creditos/', '/privacidad/', '/terror/'];
 const archivoFichas = 'src/app/terror/datos/fichas.generadas.json';
 let fichas = [];
 if (existsSync(archivoFichas)) fichas = JSON.parse(readFileSync(archivoFichas, 'utf8')).ids ?? [];
