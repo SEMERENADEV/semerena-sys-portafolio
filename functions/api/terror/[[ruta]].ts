@@ -50,13 +50,13 @@ const DOMINIO_PUBLICO: { tmdb: number; archivo: string | null }[] = [
  * Películas completas subidas por canales OFICIALES de YouTube (distribuidoras verificadas).
  * Revisadas una por una por Georgie y Claude (SEO-SYS-001 §7). Se emparejan con TMDB por título original y año.
  */
-const YOUTUBE_OFICIAL: { titulos: string[]; anio: number; video: string; canal: string }[] = [
-  { titulos: ['maniac cop 2'], anio: 1990, video: 'N7uOkzNt8ik', canal: 'FilmRise Movies' },
-  { titulos: ['maniac cop 3', 'maniac cop iii'], anio: 1993, video: 'knTwPrTUyB8', canal: 'FilmRise Movies' },
-  { titulos: ['scarecrows'], anio: 1988, video: 'Q3Mj7qxt7-8', canal: 'Popcornflix' },
-  { titulos: ['djinn'], anio: 2013, video: 'uh3--b8EJAc', canal: 'Popcornflix' },
-  { titulos: ['lair'], anio: 2021, video: '_9uzCpsANQs', canal: 'Popcornflix' },
-  { titulos: ['scream at the devil'], anio: 2015, video: '6kaW6NKsPuQ', canal: 'Popcornflix' },
+const YOUTUBE_OFICIAL: { tmdb: number; titulos: string[]; anio: number; video: string; canal: string }[] = [
+  { tmdb: 28090, titulos: ['maniac cop 2'], anio: 1990, video: 'N7uOkzNt8ik', canal: 'FilmRise Movies' },
+  { tmdb: 50687, titulos: ['maniac cop 3', 'maniac cop iii'], anio: 1992, video: 'knTwPrTUyB8', canal: 'FilmRise Movies' },
+  { tmdb: 40168, titulos: ['scarecrows'], anio: 1988, video: 'Q3Mj7qxt7-8', canal: 'Popcornflix' },
+  { tmdb: 229138, titulos: ['djinn'], anio: 2013, video: 'uh3--b8EJAc', canal: 'Popcornflix' },
+  { tmdb: 799982, titulos: ['lair'], anio: 2021, video: '_9uzCpsANQs', canal: 'Popcornflix' },
+  { tmdb: 309013, titulos: ['scream at the devil'], anio: 2015, video: '6kaW6NKsPuQ', canal: 'Popcornflix' },
 ];
 
 /** Episodios de VHS to the Edge donde se comentó la película (id de TMDB → episodio). Se llena conforme salen. */
@@ -68,9 +68,11 @@ const normalizar = (t: string) =>
 /** Busca la película en la lista manual y en el catálogo automático de los canales oficiales. */
 async function youtubeOficial(env: Env, id: number, tituloOriginal: string, anioPeli: number | null) {
   const t = normalizar(tituloOriginal);
-  const manual = YOUTUBE_OFICIAL.find(
-    (y) => anioPeli !== null && Math.abs(y.anio - anioPeli) <= 1 && y.titulos.some((k) => t === k || t.startsWith(k + ' ')),
-  );
+  const manual =
+    YOUTUBE_OFICIAL.find((y) => y.tmdb === id) ??
+    YOUTUBE_OFICIAL.find(
+      (y) => anioPeli !== null && Math.abs(y.anio - anioPeli) <= 1 && y.titulos.some((k) => t === k || t.startsWith(k + ' ')),
+    );
   if (manual) return { video: manual.video, canal: manual.canal, enlace: `https://www.youtube.com/watch?v=${manual.video}` };
   const cat = await leerCatalogo(env);
   const v = cat?.videos.find((x) => x.tmdb === id);
@@ -92,8 +94,8 @@ const MAX_CANDIDATOS = 300;
 const EMPAREJAR_AL_CONSTRUIR = 10;
 const EMPAREJAR_POR_VISITA = 30;
 const HORAS_CATALOGO = 24; // las políticas de YouTube piden refrescar antes de 30 días
-const CLAVE_KV = 'yt-catalogo-v2';
-const VERSION_CACHE = 2;
+const CLAVE_KV = 'yt-catalogo-v3';
+const VERSION_CACHE = 3;
 
 interface VideoYt {
   video: string;
@@ -227,6 +229,16 @@ async function emparejar(env: Env, cat: CatalogoYt, maximo: number) {
     if (v.tmdb !== undefined) continue;
     if (hechos++ >= maximo) break;
     try {
+      // Las revisadas a mano ya traen su id de TMDB: no se buscan por título.
+      const conocida = YOUTUBE_OFICIAL.find((m) => m.video === v.video);
+      if (conocida) {
+        const p = await tmdb<PeliculaTmdb>(env, `/movie/${conocida.tmdb}`, { language: 'es-MX' });
+        v.tmdb = p.id;
+        v.poster = imagen(p.poster_path, 'w342');
+        v.titulos = { es: p.title, en: p.original_language === 'en' ? p.original_title : p.title };
+        v.calificacion = p.vote_count ? Math.round((p.vote_average ?? 0) * 10) / 10 : null;
+        continue;
+      }
       const r = await tmdb<{ results: PeliculaTmdb[] }>(env, '/search/movie', {
         query: v.titulo,
         language: 'es-MX',
