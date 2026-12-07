@@ -94,8 +94,8 @@ const MAX_CANDIDATOS = 300;
 const EMPAREJAR_AL_CONSTRUIR = 10;
 const EMPAREJAR_POR_VISITA = 30;
 const HORAS_CATALOGO = 24; // las políticas de YouTube piden refrescar antes de 30 días
-const CLAVE_KV = 'yt-catalogo-v3';
-const VERSION_CACHE = 3;
+const CLAVE_KV = 'yt-catalogo-v4';
+const VERSION_CACHE = 4;
 
 interface VideoYt {
   video: string;
@@ -205,7 +205,7 @@ async function construirCatalogo(env: Env, previo: CatalogoYt | null): Promise<C
     }
   }
   // Las revisadas a mano (YOUTUBE_OFICIAL) van primero y siempre están en la fila.
-  const manuales: VideoYt[] = YOUTUBE_OFICIAL.filter((m) => !videos.some((v) => v.video === m.video)).map((m) => {
+  const manuales: VideoYt[] = YOUTUBE_OFICIAL.map((m) => {
     const previoV = anteriores.get(m.video);
     return {
       video: m.video,
@@ -219,7 +219,8 @@ async function construirCatalogo(env: Env, previo: CatalogoYt | null): Promise<C
         : {}),
     };
   });
-  return { generado: Date.now(), videos: [...manuales, ...videos] };
+  const propias = new Set(YOUTUBE_OFICIAL.map((m) => m.video));
+  return { generado: Date.now(), videos: [...manuales, ...videos.filter((v) => !propias.has(v.video))] };
 }
 
 /** Empareja con TMDB unos cuantos videos pendientes por visita (límite de peticiones de Cloudflare). */
