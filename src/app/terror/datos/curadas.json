@@ -3,7 +3,8 @@
   "ids": [
     653,
     234,
-    10331
+    10331,
+    764
   ],
   "listas": [
     "elm-street",
@@ -80,10 +81,6 @@
     {
       "q": "Terrifier",
       "anio": 2017
-    },
-    {
-      "q": "The Evil Dead",
-      "anio": 1981
     }
   ]
 }
