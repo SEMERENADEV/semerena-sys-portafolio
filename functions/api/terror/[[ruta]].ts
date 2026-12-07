@@ -86,11 +86,13 @@ const CANALES_YT: { id: string; nombre: string }[] = [
   { id: 'UCkL074VkFaNIJuhRa7TUEEQ', nombre: 'Midnight Pulp' },
   { id: 'UCpHaAKu74UHvcYCi2g_PvBQ', nombre: 'Shout! TV' },
 ];
-// Cloudflare permite 50 peticiones por visita: ~30 páginas de subidas en total + hasta 12 de detalles.
-const PAGINAS_POR_CANAL = Math.max(4, Math.floor(30 / CANALES_YT.length)); // 50 videos por página
-const MAX_CANDIDATOS = 600;
+// Cloudflare permite 50 peticiones por visita: ~16 páginas de subidas + hasta 6 de detalles + emparejados con TMDB.
+const PAGINAS_POR_CANAL = Math.max(2, Math.floor(16 / CANALES_YT.length)); // 50 videos por página
+const MAX_CANDIDATOS = 300;
+const EMPAREJAR_AL_CONSTRUIR = 10;
+const EMPAREJAR_POR_VISITA = 30;
 const HORAS_CATALOGO = 24; // las políticas de YouTube piden refrescar antes de 30 días
-const CLAVE_KV = 'yt-catalogo-v1';
+const CLAVE_KV = 'yt-catalogo-v2';
 
 interface VideoYt {
   video: string;
@@ -199,7 +201,22 @@ async function construirCatalogo(env: Env, previo: CatalogoYt | null): Promise<C
       });
     }
   }
-  return { generado: Date.now(), videos };
+  // Las revisadas a mano (YOUTUBE_OFICIAL) van primero y siempre están en la fila.
+  const manuales: VideoYt[] = YOUTUBE_OFICIAL.filter((m) => !videos.some((v) => v.video === m.video)).map((m) => {
+    const previoV = anteriores.get(m.video);
+    return {
+      video: m.video,
+      canal: m.canal,
+      titulo: m.titulos[0],
+      anio: m.anio,
+      minutos: 0,
+      publicado: '9999',
+      ...(previoV && previoV.tmdb !== undefined
+        ? { tmdb: previoV.tmdb, poster: previoV.poster, titulos: previoV.titulos, calificacion: previoV.calificacion }
+        : {}),
+    };
+  });
+  return { generado: Date.now(), videos: [...manuales, ...videos] };
 }
 
 /** Empareja con TMDB unos cuantos videos pendientes por visita (límite de peticiones de Cloudflare). */
@@ -220,10 +237,10 @@ async function emparejar(env: Env, cat: CatalogoYt, maximo: number) {
         v.tmdb = null;
         continue;
       }
-      const en = await tmdb<PeliculaTmdb>(env, `/movie/${p.id}`, { language: 'en-US' });
       v.tmdb = p.id;
       v.poster = imagen(p.poster_path, 'w342');
-      v.titulos = { es: p.title, en: en.title };
+      // Una sola petición por película: en inglés se usa el título original si la película es en inglés.
+      v.titulos = { es: p.title, en: p.original_language === 'en' ? p.original_title : p.title };
       v.calificacion = p.vote_count ? Math.round((p.vote_average ?? 0) * 10) / 10 : null;
       v.anio = v.anio ?? anio(p.release_date);
     } catch {
@@ -242,13 +259,14 @@ async function listaYoutube(env: Env, idioma: string) {
   if (!cat || Date.now() - cat.generado > HORAS_CATALOGO * 3600000) {
     cat = await construirCatalogo(env, cat);
     cambio = true;
-    if (await emparejar(env, cat, 2)) cambio = true;
-  } else if (await emparejar(env, cat, 20)) {
+    if (await emparejar(env, cat, EMPAREJAR_AL_CONSTRUIR)) cambio = true;
+  } else if (await emparejar(env, cat, EMPAREJAR_POR_VISITA)) {
     cambio = true;
   }
   if (cambio) await guardarCatalogo(env, cat);
   const lang = idioma === 'en-US' ? 'en' : 'es';
-  return cat.videos
+  const pendientes = cat.videos.some((v) => v.tmdb === undefined);
+  const tarjetas = cat.videos
     .filter((v) => v.tmdb)
     .sort((a, b) => (a.publicado < b.publicado ? 1 : -1))
     .slice(0, 30)
@@ -259,6 +277,7 @@ async function listaYoutube(env: Env, idioma: string) {
       poster: v.poster ?? null,
       calificacion: v.calificacion ?? null,
     }));
+  return { tarjetas, pendientes };
 }
 
 class ErrorApi extends Error {
@@ -292,6 +311,7 @@ interface PeliculaTmdb {
   id: number;
   title: string;
   original_title: string;
+  original_language?: string;
   release_date?: string;
   poster_path?: string | null;
   backdrop_path?: string | null;
@@ -348,7 +368,7 @@ async function lista(env: Env, clave: string, idioma: string) {
       return r.results.map(tarjeta);
     }
     case 'youtube':
-      return listaYoutube(env, idioma);
+      return (await listaYoutube(env, idioma)).tarjetas;
     case 'dominio-publico': {
       const pelis = await Promise.all(
         DOMINIO_PUBLICO.map((d) => tmdb<PeliculaTmdb>(env, `/movie/${d.tmdb}`, { language: idioma })),
@@ -556,7 +576,7 @@ const json = (datos: unknown, estado = 200, segundos = 3600) =>
     status: estado,
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': estado === 200 ? `public, max-age=600, s-maxage=${segundos}` : 'no-store',
+      'cache-control': estado === 200 ? `public, max-age=${Math.min(600, segundos)}, s-maxage=${segundos}` : 'no-store',
     },
   });
 
@@ -575,6 +595,11 @@ export const onRequestGet = async (ctx: Contexto): Promise<Response> => {
     if (ruta[0] === 'spotlight' && ruta.length === 1) {
       datos = await spotlight(ctx.env, idioma);
       segundos = 21600; // 6 h
+    } else if (ruta[0] === 'lista' && ruta[1] === 'youtube' && ruta.length === 2) {
+      const r = await listaYoutube(ctx.env, idioma);
+      datos = r.tarjetas;
+      // Mientras falten películas por emparejar, la fila se vuelve a pedir pronto para que se vaya llenando.
+      segundos = r.pendientes ? 60 : 21600;
     } else if (ruta[0] === 'lista' && ruta.length === 2) {
       datos = await lista(ctx.env, ruta[1], idioma);
       segundos = 21600; // 6 h
