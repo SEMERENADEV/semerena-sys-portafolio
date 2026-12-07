@@ -93,6 +93,7 @@ const EMPAREJAR_AL_CONSTRUIR = 10;
 const EMPAREJAR_POR_VISITA = 30;
 const HORAS_CATALOGO = 24; // las políticas de YouTube piden refrescar antes de 30 días
 const CLAVE_KV = 'yt-catalogo-v2';
+const VERSION_CACHE = 2;
 
 interface VideoYt {
   video: string;
@@ -583,7 +584,9 @@ const json = (datos: unknown, estado = 200, segundos = 3600) =>
 export const onRequestGet = async (ctx: Contexto): Promise<Response> => {
   const url = new URL(ctx.request.url);
   const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
-  const guardada = await cache?.match(ctx.request);
+  // La versión en la llave invalida lo guardado por despliegues anteriores (subir el número al cambiar respuestas).
+  const llave = new Request(`${url.origin}${url.pathname}?${url.searchParams.toString()}&_v=${VERSION_CACHE}`);
+  const guardada = await cache?.match(llave);
   if (guardada) return guardada;
 
   const ruta = ([] as string[]).concat(ctx.params.ruta ?? []);
@@ -611,7 +614,7 @@ export const onRequestGet = async (ctx: Contexto): Promise<Response> => {
       throw new ErrorApi(404, 'Ruta desconocida.');
     }
     const respuesta = json(datos, 200, segundos);
-    if (cache) ctx.waitUntil(cache.put(ctx.request, respuesta.clone()));
+    if (cache) ctx.waitUntil(cache.put(llave, respuesta.clone()));
     return respuesta;
   } catch (e) {
     const estado = e instanceof ErrorApi ? e.estado : 500;
