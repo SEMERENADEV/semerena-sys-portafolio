@@ -88,6 +88,7 @@ h2 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; margin: 0 0 .3rem; }
 .tele app-reproductor { height: 100%; }
 .tele.ancha { aspect-ratio: 16 / 9; }
 .tele app-youtube { height: 100%; }
+.nota-yt { font-size: .85rem; }
 .sin-senal { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 1rem; color: var(--vhs-tinta); }
 .sin-senal p { font-family: var(--font-body); color: var(--muted); margin: 0; }
 

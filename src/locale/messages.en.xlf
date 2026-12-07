@@ -616,6 +616,15 @@
         <target>Source:</target>
       </segment>
     </unit>
+    <unit id="vhsYoutubeAcceso">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:131</note>
+      </notes>
+      <segment>
+        <source>Si YouTube te pide confirmar que no eres un bot, pulsa «Acceder» e inicia sesión con tu cuenta de YouTube: la película se sigue viendo aquí.</source>
+        <target>If YouTube asks you to confirm you are not a bot, press “Sign in” and use your YouTube account: the movie keeps playing right here.</target>
+      </segment>
+    </unit>
     <unit id="vhsVerificando">
       <notes>
         <note category="location">src/app/terror/pelicula/pelicula.html:63,65</note>

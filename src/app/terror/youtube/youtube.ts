@@ -16,7 +16,7 @@ import { inject } from '@angular/core';
         [title]="titulo()"
         width="560"
         height="315"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
         allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
@@ -44,10 +44,13 @@ export class Youtube {
   protected readonly activo = signal(false);
   protected readonly textoPlay = computed(() => $localize`:@@ytReproducir:Reproducir`);
   private readonly sanitizer = inject(DomSanitizer);
-  // youtube-nocookie: el modo de privacidad mejorada del reproductor oficial de YouTube.
-  protected readonly url = computed(() =>
-    this.sanitizer.bypassSecurityTrustResourceUrl(
-      `https://www.youtube-nocookie.com/embed/${encodeURIComponent(this.video())}?autoplay=1&rel=0&playsinline=1`,
-    ),
-  );
+  // youtube.com (no youtube-nocookie): así el reproductor reconoce la sesión de YouTube del usuario y no le pide
+  // «confirmar que no es un bot». Las cookies de YouTube solo entran después de pulsar «reproducir».
+  // `origin` y el Referer (referrerpolicy) identifican al sitio ante YouTube, como piden sus reglas de incrustación.
+  protected readonly url = computed(() => {
+    const origen = typeof location !== 'undefined' ? `&origin=${encodeURIComponent(location.origin)}` : '';
+    return this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.youtube.com/embed/${encodeURIComponent(this.video())}?autoplay=1&rel=0&playsinline=1${origen}`,
+    );
+  });
 }

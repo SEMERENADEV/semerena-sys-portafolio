@@ -704,6 +704,14 @@
         <source>Verla en YouTube</source>
       </segment>
     </unit>
+    <unit id="vhsYoutubeAcceso">
+      <notes>
+        <note category="location">src/app/terror/pelicula/pelicula.html:131</note>
+      </notes>
+      <segment>
+        <source>Si YouTube te pide confirmar que no eres un bot, pulsa «Acceder» e inicia sesión con tu cuenta de YouTube: la película se sigue viendo aquí.</source>
+      </segment>
+    </unit>
     <unit id="vhsVerificando">
       <notes>
         <note category="location">src/app/terror/pelicula/pelicula.html:136,138</note>
